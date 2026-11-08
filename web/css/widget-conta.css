@@ -1,0 +1,1034 @@
+@font-face {
+    font-family: 'Inter';
+    font-weight: 300;
+    src: url('../assets/fontes/inter-latin-300-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-weight: 400;
+    src: url('../assets/fontes/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-weight: 600;
+    src: url('../assets/fontes/inter-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-weight: 800;
+    src: url('../assets/fontes/inter-latin-800-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Barlow Condensed';
+    font-weight: 600;
+    src: url('../assets/fontes/barlow-condensed-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Barlow Condensed';
+    font-weight: 700;
+    src: url('../assets/fontes/barlow-condensed-latin-700-normal.woff2') format('woff2');
+}
+
+:root {
+    --verde: #1ed760;
+    --vermelho: #ff4d5e;
+    --mola: cubic-bezier(0.2, 0.9, 0.2, 1);
+    --estreita: 'Barlow Condensed', 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+}
+
+body {
+    padding: 12px;
+}
+
+p {
+    margin: 0;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.icone {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.escondido {
+    display: none !important;
+}
+
+
+/* base dos widgets da conta: escuro com grão; no modo claro, papel quente */
+.conta {
+    --fundo: #121214;
+    --painel: #1d1d21;
+    --texto: #f5f5f7;
+    --suave: rgba(255, 255, 255, 0.5);
+    --linha: rgba(255, 255, 255, 0.08);
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    color: var(--texto);
+    background-color: var(--fundo);
+    border: 3px solid #0a0a0b;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    cursor: default;
+    transition: transform 0.25s var(--mola);
+}
+
+body.tema-claro .conta {
+    --fundo: #f4f1ec;
+    --painel: #ffffff;
+    --texto: #1b1b1e;
+    --suave: rgba(0, 0, 0, 0.5);
+    --linha: rgba(0, 0, 0, 0.07);
+    border-color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+body.a-arrastar .conta {
+    transform: scale(0.98);
+    cursor: grabbing;
+}
+
+/* grão por cima de tudo, como nas referências */
+.conta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: overlay;
+    /* o grão já vem pronto numa imagem (antes era calculado com um filtro SVG em cada widget) */
+    background-image: url('../assets/textura-grao.webp');
+}
+
+.sem-sessao {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    padding: 0 28px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto);
+    background-color: var(--fundo);
+}
+
+
+/* movimentos: uma carteira de pele com um cartão por categoria a espreitar */
+.carteira {
+    --pele: #121216;
+    --costura: rgba(255, 255, 255, 0.16);
+    --brilho-app: #2a4fb8;
+    border-radius: 34px;
+    background:
+        radial-gradient(80% 50% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 70%),
+        #1b1b20;
+    cursor: pointer;
+}
+
+body.tema-claro .carteira {
+    --pele: #ebe4dc;
+    --costura: rgba(0, 0, 0, 0.14);
+    --brilho-app: #e05a9c;
+    background:
+        radial-gradient(80% 50% at 50% 0%, rgba(255, 255, 255, 0.8), transparent 70%),
+        #f6f2ec;
+}
+
+.carteira-titulo {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--suave);
+}
+
+.cartoes {
+    position: absolute;
+    inset: 0;
+}
+
+/* cada cartão: a cor da categoria com um brilho de metal na diagonal */
+.cartao-cat {
+    --tom: 152;
+    position: absolute;
+    left: 26px;
+    right: 26px;
+    height: 120px;
+    padding: 5px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-radius: 14px;
+    color: #fff;
+    /* metal: riscos finos, duas faixas de brilho na diagonal e o tom da categoria vivo mas escuro */
+    background:
+        repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px),
+        linear-gradient(115deg, transparent 16%, rgba(255, 255, 255, 0.26) 27%, transparent 37%, transparent 56%, rgba(255, 255, 255, 0.14) 65%, transparent 74%),
+        linear-gradient(160deg, hsl(var(--tom) 90% 38%), hsl(var(--tom) 95% 30%) 42%, hsl(var(--tom) 100% 16%));
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    transition: transform 0.45s var(--mola), top 0.45s var(--mola);
+    animation: subir 0.45s var(--mola);
+}
+
+.cartao-cat b {
+    font-size: 13.5px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cartao-cat span {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+.cartao-cat.vazio {
+    --tom: 222;
+}
+
+/* os três cartões, uns atrás dos outros e ligeiramente tortos, como na carteira */
+.cartao-cat.pos-2 { top: 28px; transform: rotate(-1.5deg) scale(0.94); }
+.cartao-cat.pos-1 { top: 53px; transform: rotate(1.5deg) scale(0.97); }
+.cartao-cat.pos-0 { top: 78px; }
+
+.cartoes.escolhida .cartao-cat.pos-0 {
+    top: 72px;
+}
+
+@keyframes subir {
+    from {
+        top: 110px;
+    }
+}
+
+/* o bolso da frente, com costura à volta e a luz da categoria a vir de baixo */
+.bolso {
+    --brilho: var(--brilho-app);
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    height: 150px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 8px;
+    border-radius: 24px;
+    text-align: center;
+    background:
+        radial-gradient(90% 75% at 50% 120%, var(--brilho), transparent 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 30%),
+        var(--pele);
+    box-shadow: 0 -10px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: background 0.5s;
+}
+
+body.tema-claro .bolso {
+    background:
+        radial-gradient(90% 75% at 50% 120%, color-mix(in srgb, var(--brilho) 70%, transparent), transparent 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.7), transparent 30%),
+        var(--pele);
+    box-shadow: 0 -10px 18px rgba(60, 40, 30, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.bolso::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border-radius: 18px;
+    border: 1.5px dashed var(--costura);
+    pointer-events: none;
+}
+
+.pontos {
+    position: absolute;
+    top: 16px;
+    display: flex;
+    gap: 4px;
+}
+
+.pontos i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--costura);
+    transition: background-color 0.2s, width 0.2s;
+}
+
+.pontos i.ativo {
+    width: 12px;
+    border-radius: 3px;
+    background-color: var(--texto);
+}
+
+.bolso small {
+    font-size: 12px;
+    color: var(--suave);
+    max-width: 85%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bolso strong {
+    margin-top: 2px;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.bolso strong span {
+    font-size: 20px;
+    color: var(--suave);
+    font-weight: 600;
+}
+
+.bolso-detalhe {
+    margin-top: 4px !important;
+    font-size: 11.5px;
+    color: var(--suave);
+}
+
+
+/* saldo: cartão de metal, com a placa azul-escura (modo escuro) ou rosa (modo claro) e a beira por baixo */
+.cartao-banco {
+    --m1: #0b1d5c;
+    --m2: #2a4fb8;
+    --m3: #8eaef5;
+    --m4: #2549ab;
+    --m5: #142f80;
+    --m6: #3d64c9;
+    --m7: #122a74;
+    --m8: #0a1c52;
+    --m9: #061237;
+    --beira: linear-gradient(90deg, #0d2266, #2a4fb8 34%, #8eaef5 50%, #2549ab 66%, #0d2266);
+    border: 0;
+    border-radius: 44px;
+    padding: 8px 8px 18px;
+    background-color: #050506;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.tema-claro .cartao-banco {
+    --m1: #b43a76;
+    --m2: #ee8bb8;
+    --m3: #ffe6f1;
+    --m4: #ec82b2;
+    --m5: #dc5a98;
+    --m6: #f8b6d4;
+    --m7: #cc4787;
+    --m8: #a12f69;
+    --m9: #7c2251;
+    --beira: linear-gradient(90deg, #b43a76, #ee8bb8 34%, #ffe6f1 50%, #e47aac 66%, #b43a76);
+    background-color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.cartao-banco::after {
+    border-radius: 44px;
+}
+
+.m1 { stop-color: var(--m1); }
+.m2 { stop-color: var(--m2); }
+.m3 { stop-color: var(--m3); }
+.m4 { stop-color: var(--m4); }
+.m5 { stop-color: var(--m5); }
+.m6 { stop-color: var(--m6); }
+.m7 { stop-color: var(--m7); }
+.m8 { stop-color: var(--m8); }
+.m9 { stop-color: var(--m9); }
+
+/* riscos finos do metal escovado */
+.escovado {
+    opacity: 0.14;
+    mix-blend-mode: overlay;
+}
+
+/* a beira colorida é a camada de baixo: aparece em baixo e sobe um pouco pelos lados */
+.cartao-banco::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 18px;
+    height: 70px;
+    border-radius: 0 0 36px 36px;
+    background: var(--beira);
+}
+
+.cartao-banco > .banco-miolo {
+    position: relative;
+    height: calc(100% - 11px);
+    border-radius: 36px;
+    background-color: #000;
+}
+
+body.tema-claro .cartao-banco > .banco-miolo {
+    background-color: #f6f2ec;
+}
+
+.banco-placa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.banco-marca {
+    position: absolute;
+    top: 26px;
+    left: 28px;
+    width: 34px;
+    height: 34px;
+    color: rgba(255, 255, 255, 0.7);
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.4)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+}
+
+.banco-valor {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    max-width: 62%;
+    text-align: right;
+    color: #fff;
+}
+
+.banco-valor strong {
+    display: block;
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.banco-valor small {
+    display: block;
+    margin-top: 2px;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.banco-texto {
+    position: absolute;
+    left: 28px;
+    top: 112px;
+    right: 120px;
+}
+
+.banco-texto strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.banco-texto span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--suave);
+    white-space: nowrap;
+}
+
+/* o interruptor do canto: mostra ou esconde os valores */
+.banco-chave {
+    position: absolute;
+    right: 22px;
+    bottom: 18px;
+    width: 40px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--beira);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: background 0.25s;
+}
+
+.banco-chave::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 21px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: left 0.25s var(--mola);
+}
+
+.banco-chave[aria-checked="false"] {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.banco-chave[aria-checked="false"]::after {
+    left: 3px;
+}
+
+body.tema-claro .banco-chave[aria-checked="false"] {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+
+/* agenda: o cartão tem a forma de uma pasta, com a guia verde no degrau de cima */
+.agenda {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 16px 16px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.agenda::after {
+    display: none;
+}
+
+.pasta {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.pasta-corpo {
+    fill: var(--fundo);
+}
+
+/* a guia verde com um brilho à volta, como na referência */
+.pasta-guia {
+    fill: var(--verde);
+    filter: drop-shadow(0 0 8px rgba(30, 215, 96, 0.55));
+}
+
+.agenda > :not(.pasta) {
+    position: relative;
+}
+
+.agenda-topo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding-left: 2px;
+}
+
+.marca-h {
+    width: 26px;
+    height: 26px;
+    padding: 6px;
+    border-radius: 50%;
+    color: #0b0b0c;
+    background-color: var(--verde);
+}
+
+.agenda-topo h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--verde);
+}
+
+body.tema-claro .agenda-topo h1 {
+    color: #b43a76;
+}
+
+/* a hora em cima da guia verde (a guia é desenhada no SVG da pasta) */
+.aba {
+    position: absolute !important;
+    top: 19.5px;
+    left: 200px;
+    width: 98px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0b0b0c;
+    font-variant-numeric: tabular-nums;
+}
+
+.painel-elevado {
+    display: flex;
+    gap: 12px;
+    z-index: 1;
+    margin: 8px -22px 0;
+    padding: 10px 12px;
+    border-radius: 18px;
+    background-color: var(--painel);
+    border: 1px solid var(--linha);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+}
+
+body.tema-claro .painel-elevado {
+    box-shadow: 0 10px 22px rgba(60, 40, 30, 0.12);
+}
+
+.dia-grande {
+    width: 74px;
+    height: 74px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8px 10px;
+    border-radius: 12px;
+    color: #fff;
+    background:
+        radial-gradient(90% 70% at 50% 110%, rgba(96, 165, 250, 0.95), transparent 70%),
+        linear-gradient(180deg, #0b0b10, #14182a);
+}
+
+.dia-grande strong {
+    font-family: var(--estreita);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 0.9;
+}
+
+.dia-grande small {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.compromissos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.compromissos-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.compromissos-titulo .icone {
+    width: 14px;
+    height: 14px;
+    padding: 2px;
+    border-radius: 50%;
+    color: #0b0b0c;
+    background-color: var(--verde);
+    stroke-width: 3;
+}
+
+/* como a letra das músicas: o próximo compromisso fica verde, os outros apagados */
+.compromisso {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--suave);
+    white-space: nowrap;
+}
+
+.compromisso span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.compromisso time {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.compromisso.proximo {
+    color: var(--verde);
+}
+
+body.tema-claro .compromisso.proximo {
+    color: #b43a76;
+}
+
+.compromisso.passou {
+    opacity: 0.55;
+    text-decoration: line-through;
+}
+
+.sem-compromissos {
+    font-size: 12.5px;
+    color: var(--suave);
+}
+
+.agenda-dia {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.agenda-dia strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.agenda-dia small {
+    font-size: 12.5px;
+    color: var(--suave);
+}
+
+/* os 7 dias: 3 para trás, hoje e 3 para a frente */
+.semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-top: 10px;
+}
+
+.dia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 0 6px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--suave);
+    transition: background-color 0.2s;
+}
+
+.dia b {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--texto);
+}
+
+.dia i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: transparent;
+}
+
+.dia.tem i {
+    background-color: var(--verde);
+}
+
+.dia.passado b {
+    opacity: 0.45;
+}
+
+.dia.hoje b {
+    color: var(--verde);
+}
+
+.dia.escolhido {
+    background-color: var(--painel);
+    box-shadow: inset 0 0 0 1px var(--linha);
+}
+
+.controlos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    margin-top: 8px;
+}
+
+.controlos button {
+    display: grid;
+    place-items: center;
+    color: var(--suave);
+    transition: color 0.2s, transform 0.2s;
+}
+
+.controlos button:hover {
+    color: var(--texto);
+}
+
+.controlos .icone {
+    width: 20px;
+    height: 20px;
+}
+
+.controlos .botao-hoje {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: #0b0b0c;
+    background-color: var(--verde);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.controlos .botao-hoje:hover {
+    color: #0b0b0c;
+    transform: scale(1.06);
+}
+
+
+/* perfil: um banner escolhido pela pessoa e a foto redonda a sair por baixo */
+.perfil-banner {
+    --anel: #0c1124;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+}
+
+body.tema-claro .perfil-banner {
+    --anel: #fbf7f3;
+}
+
+.perfil-banner::after {
+    display: none;
+}
+
+.banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 128px;
+    border-radius: 22px;
+    background-color: #111;
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+body.tema-claro .banner {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+/* sem banner escolhido: a aura de cores do HUROH */
+.banner.sem-imagem {
+    background:
+        radial-gradient(45% 70% at 55% 40%, rgba(124, 58, 237, 0.75), transparent 70%),
+        radial-gradient(45% 70% at 85% 60%, rgba(59, 90, 220, 0.75), transparent 70%),
+        radial-gradient(50% 80% at 15% 30%, rgba(40, 60, 140, 0.8), transparent 70%),
+        #0b1030;
+}
+
+body.tema-claro .banner.sem-imagem {
+    background:
+        radial-gradient(45% 70% at 55% 40%, rgba(255, 166, 0, 0.8), transparent 70%),
+        radial-gradient(45% 70% at 80% 55%, rgba(240, 110, 150, 0.85), transparent 72%),
+        radial-gradient(55% 80% at 12% 30%, rgba(150, 190, 220, 0.9), transparent 70%),
+        #e8c9d8;
+}
+
+.perfil-foto {
+    position: absolute;
+    left: 14px;
+    top: 66px;
+    z-index: 2;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--anel);
+    border: 4px solid var(--anel);
+}
+
+/* o nome fica ao lado da foto, numa faixa por baixo do banner */
+.perfil-linha {
+    position: absolute;
+    left: 128px;
+    right: 6px;
+    top: 136px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.perfil-nome {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 12px;
+    border-radius: 12px;
+    background-color: color-mix(in srgb, var(--fundo) 86%, transparent);
+    border: 1px solid var(--linha);
+}
+
+body.tema-claro .perfil-nome {
+}
+
+.perfil-nome strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.perfil-nome small {
+    display: block;
+    font-size: 11px;
+    color: var(--suave);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* o único botão: pequenino, troca entre o modo claro e o escuro */
+.botao-tema {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    /* no modo escuro o botão é branco, para se ver bem em cima do cartão escuro */
+    color: #121214;
+    background-color: #fff;
+    border: 1px solid var(--linha);
+    transition: transform 0.2s var(--mola);
+}
+
+body.tema-claro .botao-tema {
+    color: var(--texto);
+    background-color: var(--fundo);
+}
+
+.botao-tema:hover {
+    transform: rotate(-15deg) scale(1.06);
+}
+
+.botao-tema .icone {
+    width: 14px;
+    height: 14px;
+}
+
+.botao-tema .sol,
+body.tema-claro .botao-tema .lua {
+    display: none;
+}
+
+body.tema-claro .botao-tema .sol {
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* a faixinha, como a barra da música: do início do dia até ao próximo compromisso */
+.faixa-tempo {
+    margin-top: 8px;
+}
+
+.barra {
+    position: relative;
+    height: 4px;
+    border-radius: 999px;
+    background-color: var(--linha);
+}
+
+.barra i {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-radius: inherit;
+    background-color: var(--verde);
+    transition: width 0.6s var(--mola);
+}
+
+.barra i::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: -3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--verde);
+    box-shadow: 0 0 8px var(--verde);
+}
+
+.faixa-horas {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--suave);
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* no modo claro o verde dos widgets passa a rosa (a cor do HUROH no modo claro) */
+body.tema-claro {
+    --verde: #e0569a;
+}
+
+body.tema-claro .pasta-guia {
+    filter: drop-shadow(0 0 8px rgba(224, 86, 154, 0.5));
+}

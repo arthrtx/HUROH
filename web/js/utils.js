@@ -1,7 +1,63 @@
 import { local } from './idioma.js';
+
+// moeda
+// ======================================================
+// só muda o símbolo que aparece nos valores (não converte nada); fica guardada neste dispositivo
+export const MOEDAS = {
+    EUR: 'Euro',
+    USD: 'Dólar',
+};
+
+function lerMoeda() {
+    try {
+        const guardada = localStorage.getItem('moeda');
+        return Object.hasOwn(MOEDAS, guardada) ? guardada : 'EUR';
+    } catch {
+        return 'EUR';
+    }
+}
+
+export const moeda = lerMoeda();
+
+// todas com 2 casas (ou as que se pedirem), mesmo as que normalmente não usam cêntimos
+export function formatoMoeda(casas = 2) {
+    return new Intl.NumberFormat(local, {
+        style: 'currency',
+        currency: moeda,
+        currencyDisplay: 'narrowSymbol',
+        minimumFractionDigits: casas,
+        maximumFractionDigits: casas,
+        useGrouping: 'always',
+    });
+}
+
+export const simboloMoeda = formatoMoeda().formatToParts(0).find(parte => parte.type === 'currency')?.value || '€';
+
+export function mudarMoeda(nova) {
+    if (!Object.hasOwn(MOEDAS, nova)) return;
+    try {
+        localStorage.setItem('moeda', nova);
+    } catch {}
+    location.reload();
+}
+
+// o "€" escrito no HTML passa a ser o símbolo escolhido; as outras janelas (menu lateral, widgets) recarregam
+if (typeof document !== 'undefined' && moeda !== 'EUR') {
+    document.querySelectorAll('[data-moeda]').forEach(elemento => {
+        elemento.textContent = elemento.textContent.replace('€', simboloMoeda);
+    });
+}
+
+if (typeof window !== 'undefined') {
+    window.addEventListener('storage', evento => {
+        if (evento.key === 'moeda') location.reload();
+    });
+}
+
+
 // formatação
 // ======================================================
-const formatoEuros = new Intl.NumberFormat(local, { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+const formatoEuros = formatoMoeda();
 
 export function euros(valor) {
     return formatoEuros.format(Number(valor) || 0);

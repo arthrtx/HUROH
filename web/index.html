@@ -36,6 +36,7 @@
     <link rel="modulepreload" href="js/tutorial.js" />
     <link rel="modulepreload" href="js/utils.js" />
     <link rel="modulepreload" href="js/versao.js" />
+    <link rel="modulepreload" href="js/widgets.js" />
     <link rel="modulepreload" href="js/vendor/supabase.js" />
     <link rel="preload" href="assets/fontes/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
@@ -216,7 +217,7 @@
                 <span class="saldo-estado" id="w-saldo-estado"></span>
               </div>
               <div class="saldo-fundo">
-                <p class="saldo-numero"><span id="w-saldo">—</span><small>€</small></p>
+                <p class="saldo-numero"><span id="w-saldo">—</span><small data-moeda>€</small></p>
                 <p class="saldo-lado" id="w-saldo-detalhe"></p>
               </div>
               <div class="saldo-linha"><span id="w-saldo-linha"></span></div>
@@ -475,14 +476,151 @@
           <div class="cabecalho-pagina">
             <div>
               <h1>Widgets</h1>
-              <p class="subtitulo">Monta o dashboard à tua maneira.</p>
+              <p class="subtitulo">Escolhe o que fica na área de trabalho do teu PC.</p>
             </div>
           </div>
 
-          <div class="em-breve">
-            <span class="em-breve-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>
-            <strong>Em breve</strong>
-            <p>Em breve vais ter widgets para a área de trabalho.</p>
+          <p class="widgets-so-pc" id="widgets-so-pc">Os widgets só funcionam na app para Windows.</p>
+
+          <div class="cartao arranque-widgets escondido" data-arranque-cartao>
+            <div>
+              <h2>Iniciar com o Windows</h2>
+              <p class="texto-suave">Os widgets ligados aparecem logo quando ligas o computador.</p>
+            </div>
+            <button type="button" class="chave" role="switch" aria-checked="false" aria-label="Abrir os widgets ao ligar o computador" data-arranque="widgets"></button>
+          </div>
+
+          <h2 class="galeria-titulo">A tua conta</h2>
+          <p class="galeria-sub">Mostram os teus dados do HUROH e atualizam-se sozinhos.</p>
+          <div class="galeria-widgets">
+            <article class="cartao widget-galeria" data-widget-pc="saldo">
+              <div class="widget-amostra fundo-pc">
+                <div class="amostra-real" style="width: 173px; height: 134px">
+                  <iframe src="widget-saldo.html" title="Saldo do mês" tabindex="-1" loading="lazy" style="width: 360px; height: 280px; transform: scale(0.48)"></iframe>
+                </div>
+              </div>
+              <div class="widget-galeria-info">
+                <span class="widget-galeria-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M7 15h3"/></svg></span>
+                <div>
+                  <h2>Saldo do mês</h2>
+                  <p class="texto-suave">Quanto sobrou este mês, com o que entrou e saiu.</p>
+                </div>
+                <button type="button" class="chave" role="switch" aria-checked="false" aria-label="Mostrar na área de trabalho" data-alternar-widget="saldo"></button>
+              </div>
+            </article>
+
+            <article class="cartao widget-galeria" data-widget-pc="perfil">
+              <div class="widget-amostra fundo-pc">
+                <div class="amostra-real" style="width: 208px; height: 106px">
+                  <iframe src="widget-perfil.html" title="Perfil" tabindex="-1" loading="lazy" style="width: 400px; height: 204px; transform: scale(0.52)"></iframe>
+                </div>
+              </div>
+              <div class="widget-galeria-info">
+                <span class="widget-galeria-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></span>
+                <div>
+                  <h2>Perfil</h2>
+                  <p class="texto-suave">Um banner à tua escolha, a tua foto e o teu nome, com um botão pequenino para mudar o tema.</p>
+                </div>
+                <button type="button" class="chave" role="switch" aria-checked="false" aria-label="Mostrar na área de trabalho" data-alternar-widget="perfil"></button>
+              </div>
+              <div class="escolher-banner">
+                <label class="botao">
+                  <input type="file" id="ficheiro-banner" accept="image/jpeg,image/png,image/webp" hidden />
+                  Escolher banner
+                </label>
+                <button type="button" class="botao" id="tirar-banner">Tirar banner</button>
+              </div>
+            </article>
+
+            <article class="cartao widget-galeria" data-widget-pc="agenda">
+              <div class="widget-amostra fundo-pc">
+                <div class="amostra-real" style="width: 130px; height: 147px">
+                  <iframe src="widget-agenda.html" title="Agenda" tabindex="-1" loading="lazy" style="width: 324px; height: 368px; transform: scale(0.4)"></iframe>
+                </div>
+              </div>
+              <div class="widget-galeria-info">
+                <span class="widget-galeria-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></span>
+                <div>
+                  <h2>Agenda</h2>
+                  <p class="texto-suave">Os últimos e os próximos 3 dias, com os compromissos de cada um.</p>
+                </div>
+                <button type="button" class="chave" role="switch" aria-checked="false" aria-label="Mostrar na área de trabalho" data-alternar-widget="agenda"></button>
+              </div>
+            </article>
+
+            <article class="cartao widget-galeria" data-widget-pc="movimentos">
+              <div class="widget-amostra fundo-pc">
+                <div class="amostra-real" style="width: 141px; height: 132px">
+                  <iframe src="widget-movimentos.html" title="Movimentos do mês" tabindex="-1" loading="lazy" style="width: 320px; height: 300px; transform: scale(0.44)"></iframe>
+                </div>
+              </div>
+              <div class="widget-galeria-info">
+                <span class="widget-galeria-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg></span>
+                <div>
+                  <h2>Movimentos do mês</h2>
+                  <p class="texto-suave">Uma carteira com um cartão por categoria: clica para passar de uma para a outra.</p>
+                </div>
+                <button type="button" class="chave" role="switch" aria-checked="false" aria-label="Mostrar na área de trabalho" data-alternar-widget="movimentos"></button>
+              </div>
+            </article>
+          </div>
+
+          <h2 class="galeria-titulo">Utilitários</h2>
+          <p class="galeria-sub">Hora, temperatura e bateria, para enfeitar a área de trabalho.</p>
+          <div class="galeria-widgets">
+            <article class="cartao widget-galeria" data-widget-pc="relogio">
+              <div class="widget-amostra fundo-pc">
+                <div class="amostra-real" style="width: 168px; height: 85px">
+                  <iframe src="widget-relogio.html" title="Relógio" tabindex="-1" loading="lazy" style="width: 290px; height: 146px; transform: scale(0.58)"></iframe>
+                </div>
+              </div>
+              <div class="widget-galeria-info">
+                <span class="widget-galeria-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <div>
+                  <h2>Relógio</h2>
+                  <p class="texto-suave">A hora e a data, com o mesmo topo verde da agenda.</p>
+                </div>
+                <button type="button" class="chave" role="switch" aria-checked="false" aria-label="Mostrar na área de trabalho" data-alternar-widget="relogio"></button>
+              </div>
+            </article>
+
+            <article class="cartao widget-galeria" data-widget-pc="tempo">
+              <div class="widget-amostra fundo-pc">
+                <div class="amostra-ios amostra-tempo"><span id="amostra-cidade">Cidade</span><strong><b id="amostra-graus">--</b>°</strong><small id="amostra-estado">—</small></div>
+              </div>
+              <div class="widget-galeria-info">
+                <span class="widget-galeria-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11 3.75 3.75 0 0 0 7 18.5z"/></svg></span>
+                <div>
+                  <h2>Temperatura</h2>
+                  <p class="texto-suave">A temperatura da tua cidade e se vem aí chuva.</p>
+                </div>
+                <button type="button" class="chave" role="switch" aria-checked="false" aria-label="Mostrar na área de trabalho" data-alternar-widget="tempo"></button>
+              </div>
+              <form class="escolher-cidade" id="form-cidade" autocomplete="off">
+                <div class="escolher-cidade-linha">
+                  <input type="search" name="cidade" placeholder="Procurar cidade" aria-label="Procurar cidade" maxlength="80" />
+                  <button type="submit" class="botao">Procurar</button>
+                </div>
+                <p class="texto-suave" id="cidade-atual">Ainda não escolheste a cidade.</p>
+                <div class="cidades" id="cidades"></div>
+              </form>
+            </article>
+
+            <article class="cartao widget-galeria" data-widget-pc="bateria">
+              <div class="widget-amostra fundo-pc">
+                <div class="amostra-real" style="width: 113px; height: 113px">
+                  <iframe src="widget-bateria.html" title="Bateria" tabindex="-1" loading="lazy" style="width: 174px; height: 174px; transform: scale(0.65)"></iframe>
+                </div>
+              </div>
+              <div class="widget-galeria-info">
+                <span class="widget-galeria-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="17" height="10" rx="2.5"/><path d="M22 10.5v3M6 10.5v3M9.5 10.5v3"/></svg></span>
+                <div>
+                  <h2>Bateria</h2>
+                  <p class="texto-suave">A bateria do PC e de até 4 aparelhos Bluetooth, com o mesmo topo verde da agenda.</p>
+                </div>
+                <button type="button" class="chave" role="switch" aria-checked="false" aria-label="Mostrar na área de trabalho" data-alternar-widget="bateria"></button>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -534,16 +672,31 @@
               </div>
             </div>
 
+            <div class="cartao def-cartao" id="cartao-moeda">
+              <h2>Moeda</h2>
+              <p class="texto-suave">O símbolo que aparece nos valores. Só muda o símbolo: os valores não são convertidos.</p>
+              <label class="campo seletor-moeda">
+                <select id="seletor-moeda" aria-label="Moeda"></select>
+              </label>
+            </div>
+
             <div class="cartao def-cartao so-desktop">
               <h2>Menu lateral</h2>
               <p class="texto-suave" id="estado-lateral">O menu aparece ao encostar o rato à esquerda do ecrã.</p>
               <button type="button" class="botao" id="alternar-lateral">Esconder menu lateral</button>
             </div>
 
-            <div class="cartao def-cartao so-desktop escondido" id="cartao-arranque">
+            <div class="cartao def-cartao so-desktop escondido" id="cartao-arranque" data-arranque-cartao>
               <h2>Iniciar com o Windows</h2>
-              <p class="texto-suave" id="estado-arranque">Ao ligar o computador, abre só o menu lateral.</p>
-              <button type="button" class="botao" id="alternar-arranque">Ligar</button>
+              <p class="texto-suave">Escolhe o que abre quando ligas o computador. Os widgets escolhem-se na página Widgets.</p>
+              <div class="arranque-linha">
+                <span>Janela do HUROH</span>
+                <button type="button" class="chave" role="switch" aria-checked="false" aria-label="Abrir a janela do HUROH ao ligar o computador" data-arranque="janela"></button>
+              </div>
+              <div class="arranque-linha">
+                <span>Menu lateral</span>
+                <button type="button" class="chave" role="switch" aria-checked="false" aria-label="Abrir o menu lateral ao ligar o computador" data-arranque="lateral"></button>
+              </div>
             </div>
 
             <div class="cartao def-cartao">
@@ -605,7 +758,7 @@
         </div>
         <div class="linha-campos">
           <label class="campo">
-            <span>Valor (€)</span>
+            <span data-moeda>Valor (€)</span>
             <input type="number" name="valor" min="0.01" step="0.01" inputmode="decimal" required />
           </label>
           <label class="campo">
@@ -649,7 +802,7 @@
             <input type="color" name="cor" value="#8b8b93" />
           </label>
           <label class="campo">
-            <span>Limite mensal (€)</span>
+            <span data-moeda>Limite mensal (€)</span>
             <input type="number" name="limite" min="0.01" step="0.01" inputmode="decimal" />
           </label>
         </div>

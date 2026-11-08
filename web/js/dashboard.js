@@ -1,6 +1,6 @@
 import { local, t } from './idioma.js';
 import * as bd from './bd.js';
-import { dataCurta, escapar, euros, hora, intervaloDoMes } from './utils.js';
+import { dataCurta, escapar, euros, hora, intervaloDoMes, simboloMoeda } from './utils.js';
 import { icone } from './icones.js';
 import { abrirMovimento } from './movimentos.js';
 import { abrirEvento, obterEventos, proximosEventos } from './agenda.js';
@@ -23,7 +23,7 @@ function animarEuros(elemento, valor, semMoeda = false) {
         const t = Math.min(1, (agora - comeco) / 900);
         const suave = 1 - Math.pow(1 - t, 3);
         const texto = euros(inicio + (valor - inicio) * suave);
-        elemento.textContent = semMoeda ? texto.replace(/\s?€\s?/, '') : texto;
+        elemento.textContent = semMoeda ? texto.replace(simboloMoeda, '').trim() : texto;
         if (t < 1) requestAnimationFrame(passo);
     }
 

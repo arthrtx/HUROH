@@ -1,4 +1,4 @@
-const VERSAO_TERMOS = '4';
+const VERSAO_TERMOS = '5';
 
 const TEXTO = `
     <h3>1. O que é o HUROH</h3>
@@ -20,7 +20,7 @@ const TEXTO = `
     <p>No teu computador: uma cópia local para a aplicação abrir rápido e funcionar sem internet, e um backup diário em Documentos\HUROH\backups (ficam os últimos 14). Ao terminar sessão, a cópia local é apagada; os backups ficam no teu PC e só tu os controlas.</p>
 
     <h3>6. Com quem partilhamos</h3>
-    <p>Com ninguém, exceto os serviços técnicos necessários, que tratam os dados só em nosso nome: o Supabase (alojamento das contas e dos dados) e o Google (para entrares na tua conta). Os teus dados só são entregues a autoridades quando a lei o obrigar.</p>
+    <p>Com ninguém, exceto os serviços técnicos necessários, que tratam os dados só em nosso nome: o Supabase (alojamento das contas e dos dados) e o Google (para entrares na tua conta). Os teus dados só são entregues a autoridades quando a lei o obrigar. O widget da temperatura (opcional, só na aplicação de computador) pede a previsão à Open-Meteo, que recebe apenas as coordenadas da cidade que escolheres, sem nenhum dado da tua conta. A bateria dos aparelhos Bluetooth e a posição dos ícones do ambiente de trabalho, usadas pelos widgets, são lidas no teu PC e não saem dele.</p>
 
     <h3>7. Segurança</h3>
     <p>As ligações são cifradas (HTTPS) e o acesso aos dados está limitado à tua conta. A segurança do teu computador e da tua palavra-passe também depende de ti. Se houver uma violação de dados que te possa afetar, avisamos-te e às autoridades nos prazos da lei.</p>

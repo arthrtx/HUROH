@@ -62,7 +62,16 @@ export function avisarMudanca(tabela, deOutraJanela = false) {
     if (!deOutraJanela) canal?.postMessage(tabela);
 }
 
-canal?.addEventListener('message', evento => avisarMudanca(evento.data, true));
+// "fila" quer dizer que outra janela (um widget, por exemplo) gravou algo: quem sincroniza envia-o já
+canal?.addEventListener('message', evento => {
+    if (evento.data === 'fila') document.dispatchEvent(new CustomEvent('fila-alterada'));
+    else avisarMudanca(evento.data, true);
+});
+
+function avisarFila() {
+    document.dispatchEvent(new CustomEvent('fila-alterada'));
+    canal?.postMessage('fila');
+}
 
 
 // ler
@@ -102,7 +111,7 @@ export async function guardar(tabela, id, dados) {
     await pedir(tabela, 'readwrite', loja => { loja.put(linha); });
     await porNaFila(tabela, 'guardar', linha);
     avisarMudanca(tabela);
-    document.dispatchEvent(new CustomEvent('fila-alterada'));
+    avisarFila();
     return linha;
 }
 
@@ -123,7 +132,7 @@ export async function apagar(tabela, id) {
 
     await porNaFila(tabela, 'apagar', { id });
     avisarMudanca(tabela);
-    document.dispatchEvent(new CustomEvent('fila-alterada'));
+    avisarFila();
 }
 
 

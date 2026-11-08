@@ -1,0 +1,472 @@
+@font-face {
+    font-family: 'Inter';
+    font-weight: 300;
+    src: url('../assets/fontes/inter-latin-300-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-weight: 400;
+    src: url('../assets/fontes/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-weight: 600;
+    src: url('../assets/fontes/inter-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-weight: 800;
+    src: url('../assets/fontes/inter-latin-800-normal.woff2') format('woff2');
+}
+
+@property --pct {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+:root {
+    --verde: #3df2a0;
+    --vermelho: #ff5c6c;
+    --mola: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+}
+
+body {
+    padding: 12px;
+}
+
+.icone {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.escondido {
+    display: none !important;
+}
+
+
+/* estilo do ecrã de bloqueio do iPhone: só texto branco por cima do fundo do PC */
+.widget-ios {
+    position: relative;
+    height: 100%;
+    cursor: default;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s var(--mola), opacity 0.2s;
+}
+
+.widget-ios p {
+    margin: 0;
+}
+
+.widget-ios .icone {
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
+}
+
+body.a-arrastar .widget-ios {
+    transform: scale(0.98);
+    opacity: 0.85;
+    cursor: grabbing;
+}
+
+
+/* temperatura */
+.widget-tempo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 6px;
+}
+
+.tempo-cidade {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.seta {
+    width: 13px;
+    height: 13px;
+    fill: #fff;
+}
+
+.tempo-graus {
+    margin: 2px 0 10px !important;
+    font-size: 62px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.tempo-estado {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tempo-estado .icone {
+    width: 16px;
+    height: 16px;
+}
+
+.tempo-detalhe {
+    margin-top: 2px !important;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+
+.anel {
+    --pct: 0;
+    --cor: #34c759;
+    --trilho: rgba(255, 255, 255, 0.14);
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transition: --pct 0.6s;
+}
+
+/* só o anel: o centro fica transparente e vê-se o fundo do widget */
+.anel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--cor) calc(var(--pct) * 1%), var(--trilho) 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 5px));
+}
+
+.anel .icone,
+.anel b {
+    position: relative;
+    filter: none;
+}
+
+.anel .icone {
+    width: 22px;
+    height: 22px;
+}
+
+.anel b {
+    display: none;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.anel.com-dados:hover .icone {
+    display: none;
+}
+
+.anel.com-dados:hover b {
+    display: block;
+}
+
+.anel.pouca {
+    --cor: #ff453a;
+}
+
+.anel .raio {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 18px;
+    height: 18px;
+    padding: 3px;
+    border-radius: 50%;
+    fill: #fff;
+    stroke: none;
+    background-color: #34c759;
+    box-shadow: 0 0 0 2px rgba(20, 20, 24, 0.9);
+}
+
+body.tema-claro .anel {
+    --trilho: rgba(0, 0, 0, 0.1);
+}
+
+body.tema-claro .anel .raio {
+    box-shadow: 0 0 0 2px #f7f5f1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+
+
+/* relógio e bateria: o mesmo topo da agenda (aba preta com o nome e a guia verde com os botões) */
+.retro {
+    --verde: #1ed760;
+    --retro-fundo: #121214;
+    --retro-painel: #1b1b1f;
+    --retro-texto: #1ed760;
+    --retro-suave: rgba(255, 255, 255, 0.5);
+    --retro-linha: rgba(255, 255, 255, 0.07);
+    --retro-risca: rgba(255, 255, 255, 0.045);
+    --retro-tinta: #0b0b0c;
+    --retro-nome: rgba(255, 255, 255, 0.55);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0 0 18px 18px;
+    background: linear-gradient(transparent 42px, var(--retro-fundo) 42px);
+    color: var(--retro-texto);
+    text-shadow: none;
+}
+
+.retro-topo {
+    position: relative;
+    flex-shrink: 0;
+    height: 34px;
+}
+
+/* a pasta desce 8px por baixo do topo: a parte preta acaba em curva por cima da guia verde, à direita */
+.retro-pasta {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 42px;
+}
+
+.retro-aba {
+    fill: var(--retro-fundo);
+}
+
+/* a guia verde com o brilho da agenda */
+.retro-guia {
+    fill: var(--verde);
+    filter: drop-shadow(0 0 6px rgba(30, 215, 96, 0.5));
+}
+
+.retro-nome {
+    position: absolute;
+    top: 9px;
+    left: 12px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--retro-nome);
+}
+
+.retro-botoes {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    display: flex;
+    gap: 2px;
+}
+
+.retro-botao {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--retro-tinta);
+    cursor: pointer;
+}
+
+.retro-botao svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+}
+
+.retro-botao:hover {
+    background-color: rgba(0, 0, 0, 0.14);
+}
+
+/* o painel: cinzento quase preto, riscas largas em cima que se apagam e uma luz verde a subir de baixo */
+.retro-corpo {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin: 0 6px 6px;
+    overflow: hidden;
+    border: 1px solid var(--retro-linha);
+    border-radius: 14px;
+    background:
+        radial-gradient(90% 50% at 50% 108%, rgba(30, 215, 96, 0.2), transparent 70%),
+        var(--retro-painel);
+}
+
+.retro-corpo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(135deg, var(--retro-risca) 0 13px, transparent 13px 27px);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 45%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 45%);
+    pointer-events: none;
+}
+
+.retro-corpo > * {
+    position: relative;
+}
+
+/* encolhido fica só a barra de cima */
+.retro.compacto .retro-corpo {
+    display: none;
+}
+
+.retro.compacto {
+    height: auto;
+    background: none;
+}
+
+body.tema-claro .retro {
+    --retro-fundo: #f4f1ec;
+    --retro-painel: #ffffff;
+    --verde: #e0569a;
+    --retro-texto: #b43a76;
+    --retro-suave: rgba(0, 0, 0, 0.5);
+    --retro-linha: rgba(0, 0, 0, 0.07);
+    --retro-risca: rgba(0, 0, 0, 0.035);
+    --retro-nome: rgba(0, 0, 0, 0.5);
+}
+
+
+/* relógio */
+.widget-relogio .retro-corpo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 18px;
+}
+
+.relogio-hora {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: 54px;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+}
+
+.relogio-hora small {
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.relogio-data {
+    margin-top: 2px !important;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--retro-suave);
+}
+
+
+/* bateria: até 4 anéis */
+.widget-bateria .retro-corpo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    place-items: center;
+    padding: 6px;
+}
+
+.widget-bateria .anel {
+    --cor: var(--verde);
+    --trilho: rgba(255, 255, 255, 0.1);
+    width: 38px;
+    height: 38px;
+}
+
+.widget-bateria .anel::before {
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+}
+
+.widget-bateria .anel .icone {
+    width: 17px;
+    height: 17px;
+}
+
+.widget-bateria .anel b {
+    font-size: 11px;
+}
+
+.widget-bateria .anel .raio {
+    width: 15px;
+    height: 15px;
+    background-color: var(--verde);
+    fill: var(--retro-tinta);
+    box-shadow: 0 0 0 2px var(--retro-painel);
+}
+
+body.tema-claro .widget-bateria .anel {
+    --trilho: rgba(0, 0, 0, 0.08);
+}
+
+.widget-bateria .anel.pouca {
+    --cor: #ff5c6c;
+}
+
+/* a hora e os ícones dentro dos anéis em branco (no modo claro, quase preto para se verem) */
+.widget-relogio .relogio-hora,
+.widget-bateria .anel .icone,
+.widget-bateria .anel b {
+    color: #fff;
+}
+
+body.tema-claro .widget-relogio .relogio-hora,
+body.tema-claro .widget-bateria .anel .icone,
+body.tema-claro .widget-bateria .anel b {
+    color: #1b1b1e;
+}
+
+
+/* modo claro: a guia e a luz de baixo em rosa, como o resto dos widgets */
+body.tema-claro .retro-guia {
+    filter: drop-shadow(0 0 6px rgba(224, 86, 154, 0.45));
+}
+
+body.tema-claro .retro-corpo {
+    background:
+        radial-gradient(90% 50% at 50% 108%, rgba(224, 86, 154, 0.16), transparent 70%),
+        var(--retro-painel);
+}

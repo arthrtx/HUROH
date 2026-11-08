@@ -65,10 +65,34 @@ const PASSOS = [
         texto: 'Estão divididas por prioridade. Dá-lhes prazo e mostra as concluídas quando quiseres rever.',
     },
     {
+        pagina: 'widgets',
+        alvo: '.galeria-widgets',
+        titulo: 'Widgets',
+        texto: 'Escolhe os widgets que ficam na área de trabalho do PC. Liga-os com o interruptor e arrasta-os para onde quiseres.',
+    },
+    {
+        pagina: 'widgets',
+        alvo: '.arranque-widgets',
+        titulo: 'Widgets ao ligar o PC',
+        texto: 'Liga isto para os widgets aparecerem logo quando ligas o computador.',
+    },
+    {
         pagina: 'definicoes',
         alvo: '.definicoes-grelha',
         titulo: 'Definições',
         texto: 'Muda a tua foto, o tema e o idioma, ativa as notificações, exporta os dados ou apaga a conta.',
+    },
+    {
+        pagina: 'definicoes',
+        alvo: '#cartao-arranque',
+        titulo: 'Iniciar com o Windows',
+        texto: 'Escolhe se a janela do HUROH e o menu lateral abrem sozinhos quando ligas o computador.',
+    },
+    {
+        pagina: 'definicoes',
+        alvo: '#cartao-moeda',
+        titulo: 'Moeda',
+        texto: 'Troca o símbolo dos valores entre euro e dólar. Os valores não são convertidos.',
     },
     {
         pagina: 'dashboard',

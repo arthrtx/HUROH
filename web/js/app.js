@@ -18,16 +18,18 @@ import { iniciarNotificacoes } from './notificacoes.js';
 import { iniciarTopo } from './topo.js';
 import { iniciarVersao } from './versao.js';
 import { iniciarTutorial } from './tutorial.js';
+import { iniciarWidgets } from './widgets.js';
+import { simboloMoeda } from './utils.js';
 
 
-// abertura: o nome HUROH aparece e cresce até virar a janela (sempre que a app abre)
+// abertura: o nome HUROH aparece e cresce até virar a janela (quando a app abre, não ao voltar de minimizada)
 // ======================================================
 const comAbertura = Boolean(window.huroh?.desktop);
 let inicioAbertura = performance.now();
 let preparada = false;
 if (!comAbertura) document.body.classList.remove('abertura');
 
-// ao esconder ou minimizar, a janela fica já no início da abertura, para a animação correr quando voltar
+// ao fechar (a janela só se esconde), fica já no início da abertura, para a animação correr quando voltar
 window.huroh?.aoEsconderJanela?.(() => {
     if (document.body.classList.contains('a-carregar')) return;
     preparada = true;
@@ -198,7 +200,7 @@ montarBarraDashboard();
 const VALORES_ILHA = [
     ['financas', 'resumo-saldo-mes', ''],
     ['tarefas', 'contagem-tarefas', ''],
-    ['dashboard', 'w-saldo', ' €'],
+    ['dashboard', 'w-saldo', ' ' + simboloMoeda],
     ['agenda', 'resumo-dia-agenda', ''],
 ];
 
@@ -369,6 +371,10 @@ document.getElementById('botao-tema').addEventListener('click', mudarTema);
 document.getElementById('botao-tema-definicoes').addEventListener('click', mudarTema);
 
 aplicarTema(lerTema());
+// o tema também pode mudar fora da janela (no botão do widget do perfil)
+window.addEventListener('storage', evento => {
+    if (evento.key === 'tema') aplicarTema(lerTema());
+});
 
 
 // efeitos
@@ -456,6 +462,7 @@ iniciarResumo();
 await Promise.all([iniciarTarefas(), iniciarAgenda()]);
 iniciarCalendario();
 iniciarDashboard(perfilAtual);
+iniciarWidgets();
 iniciarNotificacoes();
 iniciarSincronizacao(utilizador);
 iniciarTutorial(utilizador);

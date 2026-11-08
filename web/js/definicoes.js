@@ -1,4 +1,4 @@
-import { aviso, dataISO } from './utils.js';
+import { MOEDAS, aviso, dataISO, escapar, moeda, mudarMoeda } from './utils.js';
 import { idioma, mudarIdioma, t } from './idioma.js';
 import { guardarNome, perfilAtual } from './perfil.js';
 import { apagarConta, terminarSessao } from './sincronizar.js';
@@ -30,6 +30,20 @@ export function reduzirImagem(ficheiro, largura, tipo = 'image/jpeg') {
 }
 
 
+// moeda: só o símbolo dos valores
+// ======================================================
+function ligarMoeda() {
+    const seletor = document.getElementById('seletor-moeda');
+    seletor.innerHTML = Object.entries(MOEDAS).map(([codigo, nome]) => {
+        const simbolo = new Intl.NumberFormat('pt-PT', { style: 'currency', currency: codigo, currencyDisplay: 'narrowSymbol' })
+            .formatToParts(0).find(parte => parte.type === 'currency')?.value || codigo;
+        return `<option value="${codigo}">${escapar(t(nome))} (${escapar(simbolo)})</option>`;
+    }).join('');
+    seletor.value = moeda;
+    seletor.addEventListener('change', () => mudarMoeda(seletor.value));
+}
+
+
 // início
 // ======================================================
 export function iniciarDefinicoes(utilizador, perfil) {
@@ -39,6 +53,8 @@ export function iniciarDefinicoes(utilizador, perfil) {
             if (botao.dataset.idioma !== idioma) mudarIdioma(botao.dataset.idioma);
         });
     });
+
+    ligarMoeda();
 
     const form = document.getElementById('form-perfil');
     form.nome.value = perfil.nome;
@@ -109,31 +125,25 @@ function ligarDados(utilizador) {
 }
 
 
-// iniciar com o Windows (só na app instalada)
+// iniciar com o Windows: a janela e o menu lateral nas Definições, os widgets na página Widgets
 // ======================================================
 async function ligarArranque() {
     const huroh = window.huroh;
     if (!huroh?.arranqueDisponivel || !(await huroh.arranqueDisponivel())) return;
 
-    const cartao = document.getElementById('cartao-arranque');
-    const botao = document.getElementById('alternar-arranque');
-    const estado = document.getElementById('estado-arranque');
+    const chaves = [...document.querySelectorAll('[data-arranque]')];
+    const mostrar = estado => {
+        if (!estado) return;
+        chaves.forEach(chave => chave.setAttribute('aria-checked', String(Boolean(estado[chave.dataset.arranque]))));
+    };
 
-    function mostrar(ligado) {
-        botao.textContent = t(ligado ? 'Desligar' : 'Ligar');
-        estado.textContent = t(ligado
-            ? 'Ao ligar o computador, abre só o menu lateral.'
-            : 'O HUROH só abre quando o abrires tu.');
-    }
+    mostrar(await huroh.arranque());
+    document.querySelectorAll('[data-arranque-cartao]').forEach(cartao => cartao.classList.remove('escondido'));
 
-    let ligado = await huroh.arranque();
-    mostrar(ligado);
-    cartao.classList.remove('escondido');
-
-    botao.addEventListener('click', async () => {
-        botao.disabled = true;
-        ligado = await huroh.arranque(!ligado);
-        mostrar(ligado);
-        botao.disabled = false;
-    });
+    chaves.forEach(chave => chave.addEventListener('click', async () => {
+        chaves.forEach(outra => { outra.disabled = true; });
+        const ligado = chave.getAttribute('aria-checked') !== 'true';
+        mostrar(await huroh.arranque({ [chave.dataset.arranque]: ligado }));
+        chaves.forEach(outra => { outra.disabled = false; });
+    }));
 }

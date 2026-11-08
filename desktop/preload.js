@@ -1,4 +1,4 @@
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webFrame } = require('electron');
 
 contextBridge.exposeInMainWorld('huroh', {
     desktop: true,
@@ -11,9 +11,20 @@ contextBridge.exposeInMainWorld('huroh', {
     esconderLateral: () => ipcRenderer.send('mostrar-lateral', false),
     mostrarLateral: visivel => ipcRenderer.send('mostrar-lateral', visivel),
     estadoLateral: () => ipcRenderer.invoke('estado-lateral'),
+    mostrarWidget: (nome, visivel) => ipcRenderer.send('mostrar-widget', nome, visivel),
+    estadoWidgets: () => ipcRenderer.invoke('estado-widgets'),
+    arrastarWidget: (nome, ativo) => ipcRenderer.send('arrastar-widget', nome, ativo),
+    menuWidget: nome => ipcRenderer.send('menu-widget', nome),
+    tempo: () => ipcRenderer.invoke('tempo'),
+    procurarCidade: (nome, idioma) => ipcRenderer.invoke('procurar-cidade', nome, idioma),
+    cidade: () => ipcRenderer.invoke('cidade'),
+    escolherCidade: cidade => ipcRenderer.send('escolher-cidade', cidade),
+    aoMudarTempo: funcao => ipcRenderer.on('tempo-mudou', () => funcao()),
+    bluetooth: () => ipcRenderer.invoke('bluetooth'),
+    aoMudarBluetooth: funcao => ipcRenderer.on('bluetooth-mudou', (_evento, aparelhos) => funcao(aparelhos)),
     sair: () => ipcRenderer.send('sair'),
     appPronta: () => ipcRenderer.send('app-pronta'),
-    arranque: ligado => ipcRenderer.invoke('arranque', ligado),
+    arranque: alteracoes => ipcRenderer.invoke('arranque', alteracoes),
     arranqueDisponivel: () => ipcRenderer.invoke('arranque-disponivel'),
     janela: acao => ipcRenderer.send('janela', acao),
     janelaPronta: () => ipcRenderer.send('janela-pronta'),
@@ -37,6 +48,14 @@ contextBridge.exposeInMainWorld('huroh', {
     aoEsconderJanela: funcao => ipcRenderer.on('janela-escondida', () => funcao()),
     aoMostrarJanela: funcao => ipcRenderer.on('janela-mostrada', () => funcao()),
     aoMudarLateral: funcao => ipcRenderer.on('lateral-mudou', (_evento, visivel) => funcao(visivel)),
+    aoMudarWidgets: funcao => ipcRenderer.on('widgets-mudou', (_evento, estado) => funcao(estado)),
     sincronizarSozinho: () => ipcRenderer.invoke('sincronizar-sozinho'),
     aoSincronizarSozinho: funcao => ipcRenderer.on('sincronizar-sozinho', (_evento, ligado) => funcao(ligado)),
 });
+
+
+// os widgets e o menu lateral ficam abertos o dia todo: de 5 em 5 minutos larga a cache
+// de imagens e letras que já não está a ser usada
+if (/\/(widget-[a-z]+|lateral)\.html$/.test(location.pathname)) {
+    setInterval(() => webFrame.clearCache(), 5 * 60 * 1000);
+}

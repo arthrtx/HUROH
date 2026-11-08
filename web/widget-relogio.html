@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HUROH · Relógio</title>
+    <link rel="stylesheet" href="css/widget.css" />
+  </head>
+  <body>
+    <article class="widget-ios retro widget-relogio" data-widget>
+      <header class="retro-topo">
+        <svg class="retro-pasta" viewBox="0 0 266 42" preserveAspectRatio="none" aria-hidden="true">
+          <path class="retro-guia" d="M96,4 H252 A14,14 0 0 1 266,18 V42 H96 Z" />
+          <path class="retro-aba" d="M0,42 V18 A18,18 0 0 1 18,0 H96 C124,0 136,28 166,30 H256 A10,10 0 0 1 266,40 V42 Z" />
+        </svg>
+        <span class="retro-nome">HUROH</span>
+        <span class="retro-botoes">
+          <button type="button" class="retro-botao" data-encolher aria-label="Encolher"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 8h6"/></svg></button>
+          <button type="button" class="retro-botao" data-fechar aria-label="Excluir widget"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button>
+        </span>
+      </header>
+      <div class="retro-corpo">
+        <p class="relogio-hora"><span id="hora">--:--</span><small id="periodo"></small></p>
+        <p class="relogio-data" id="data">—</p>
+      </div>
+    </article>
+
+    <script type="module" src="js/widget-relogio.js"></script>
+  </body>
+</html>

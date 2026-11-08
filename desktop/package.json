@@ -75,7 +75,7 @@
             "displayLanguageSelector": true
         },
         "releaseInfo": {
-            "releaseNotes": "Tutorial de boas-vindas.\n\n- Novo tutorial que corre na primeira vez e depois de terminar sessão e voltar, a explicar o HUROH passo a passo.\n- Destaque no botão de cada passo com o fundo desfocado, setas, botão Pular e textos em português, inglês e espanhol.\n- O menu lateral começa desligado; o tutorial ativa-o quando o explica e volta a desligá-lo a seguir."
+            "releaseNotes": "Widgets na área de trabalho.\n\n- Nova página Widgets com dois grupos: A tua conta (saldo do mês, perfil, agenda e movimentos do mês) e Utilitários (relógio, temperatura e bateria).\n- Os widgets ficam atrás das apps, não tapam os ícones do ambiente de trabalho e arrastam-se para onde quiseres.\n- A bateria mostra o PC e até 4 aparelhos Bluetooth ligados.\n- Iniciar com o Windows: escolhe se abre a janela, o menu lateral e os widgets.\n- Moeda: euro ou dólar, só muda o símbolo.\n- HUROH mais leve: menos processos e menos memória.\n- A animação de abertura já não aparece ao voltar de minimizado.\n- Termos e privacidade atualizados (temperatura da Open-Meteo)."
         },
         "publish": [
             {
@@ -84,9 +84,18 @@
                 "repo": "HUROH",
                 "releaseType": "release"
             }
+        ],
+        "compression": "maximum",
+        "electronLanguages": [
+            "pt-PT",
+            "pt-BR",
+            "en-US",
+            "es",
+            "es-419"
         ]
     },
     "dependencies": {
-        "electron-updater": "6.3.9"
+        "electron-updater": "6.3.9",
+        "koffi": "3.3.4"
     }
 }
