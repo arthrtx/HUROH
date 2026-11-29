@@ -2,7 +2,7 @@
 <html lang="pt">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://mkcqjgvradohwlkunepi.supabase.co https://lh3.googleusercontent.com; connect-src 'self' data: https://mkcqjgvradohwlkunepi.supabase.co wss://mkcqjgvradohwlkunepi.supabase.co; worker-src 'self'; manifest-src 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' data: blob: https://mkcqjgvradohwlkunepi.supabase.co https://lh3.googleusercontent.com; worker-src 'self'; manifest-src 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#050506" />
     <link rel="manifest" href="manifest.json" />
@@ -28,8 +28,6 @@
     <link rel="modulepreload" href="js/notificacoes.js" />
     <link rel="modulepreload" href="js/perfil.js" />
     <link rel="modulepreload" href="js/resumo.js" />
-    <link rel="modulepreload" href="js/sincronizar.js" />
-    <link rel="modulepreload" href="js/supabase.js" />
     <link rel="modulepreload" href="js/tarefas.js" />
     <link rel="modulepreload" href="js/termos.js" />
     <link rel="modulepreload" href="js/topo.js" />
@@ -37,7 +35,6 @@
     <link rel="modulepreload" href="js/utils.js" />
     <link rel="modulepreload" href="js/versao.js" />
     <link rel="modulepreload" href="js/widgets.js" />
-    <link rel="modulepreload" href="js/vendor/supabase.js" />
     <link rel="preload" href="assets/fontes/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body class="a-carregar abertura">
@@ -86,7 +83,7 @@
       </nav>
 
       <nav class="menu menu-baixo">
-          <p class="menu-rotulo">Conta</p>
+          <p class="menu-rotulo">HUROH</p>
           <a href="#widgets" data-dica="Widgets">
             <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
             <span class="menu-texto">Widgets</span>
@@ -95,10 +92,6 @@
             <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.25 10.53 L21.52 10.76 L21.52 13.24 L19.25 13.47 L18.17 16.09 L19.61 17.85 L17.85 19.61 L16.09 18.17 L13.47 19.25 L13.24 21.52 L10.76 21.52 L10.53 19.25 L7.91 18.17 L6.15 19.61 L4.39 17.85 L5.83 16.09 L4.75 13.47 L2.48 13.24 L2.48 10.76 L4.75 10.53 L5.83 7.91 L4.39 6.15 L6.15 4.39 L7.91 5.83 L10.53 4.75 L10.76 2.48 L13.24 2.48 L13.47 4.75 L16.09 5.83 L17.85 4.39 L19.61 6.15 L18.17 7.91 Z"/><circle cx="12" cy="12" r="3"/></svg>
             <span class="menu-texto">Definições</span>
           </a>
-          <button type="button" class="item-menu" id="menu-sair" data-dica="Terminar sessão">
-            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg>
-            <span class="menu-texto">Sair</span>
-          </button>
       </nav>
     </aside>
 
@@ -168,7 +161,7 @@
               <img class="avatar" id="avatar-topo" alt="" />
               <span class="perfil-nome">
                 <strong id="perfil-nome-topo"></strong>
-                <small>A minha conta</small>
+                <small>O meu perfil</small>
               </span>
               <svg class="icone icone-pequeno" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
@@ -177,12 +170,11 @@
                 <img class="avatar avatar-medio" id="avatar-painel" alt="" />
                 <div>
                   <strong id="perfil-nome-painel"></strong>
-                  <small id="perfil-email-painel"></small>
+                  <small>Guardado neste PC</small>
                 </div>
               </div>
               <a href="#definicoes" class="painel-item"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Perfil e definições</a>
               <a href="#widgets" class="painel-item"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg> Personalizar widgets</a>
-              <button type="button" class="painel-item perigo" id="painel-sair"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg> Terminar sessão</button>
             </div>
           </div>
         </div>
@@ -628,7 +620,7 @@
           <div class="cabecalho-pagina">
             <div>
               <h1>Definições</h1>
-              <p class="subtitulo">A tua conta, o aspeto da app e as notificações.</p>
+              <p class="subtitulo">O teu perfil, o aspeto da app e as notificações.</p>
             </div>
           </div>
 
@@ -638,19 +630,18 @@
               <div class="perfil-foto">
                 <img class="avatar avatar-grande" id="avatar-grande" alt="" />
                 <div class="perfil-foto-texto">
-                  <label class="botao" for="escolher-avatar">Mudar foto</label>
+                  <div class="def-botoes">
+                    <label class="botao" for="escolher-avatar">Mudar foto</label>
+                    <button type="button" class="botao" id="tirar-avatar">Tirar foto</button>
+                  </div>
                   <input type="file" id="escolher-avatar" accept="image/jpeg,image/png,image/webp" class="escondido" />
-                  <p class="texto-suave">JPG, PNG ou WebP. Aparece em todos os dispositivos.</p>
+                  <p class="texto-suave">JPG, PNG ou WebP. Fica guardada neste PC.</p>
                 </div>
               </div>
               <form class="formulario" id="form-perfil">
                 <label class="campo">
                   <span>Nome</span>
                   <input type="text" name="nome" maxlength="60" required />
-                </label>
-                <label class="campo">
-                  <span>Email</span>
-                  <input type="email" id="perfil-email" disabled />
                 </label>
                 <button type="submit" class="botao botao-principal">Guardar</button>
               </form>
@@ -707,30 +698,24 @@
 
             <div class="cartao def-cartao def-dados">
               <h2>Os teus dados</h2>
-              <p class="texto-suave">Leva uma cópia de tudo ou apaga a conta e todos os dados de uma vez.</p>
+              <p class="texto-suave">Fica tudo guardado neste PC, sem contas nem servidores. Leva uma cópia, traz de volta uma cópia ou apaga tudo de uma vez.</p>
               <div class="def-botoes">
                 <button type="button" class="botao" id="exportar-dados">Exportar dados</button>
-                <button type="button" class="botao botao-perigo" id="apagar-conta">Apagar conta</button>
+                <label class="botao" for="importar-dados">Importar dados</label>
+                <input type="file" id="importar-dados" accept="application/json,.json" class="escondido" />
+                <button type="button" class="botao botao-perigo" id="apagar-dados">Apagar todos os dados</button>
               </div>
-            </div>
-
-            <div class="cartao def-cartao def-sessao">
-              <h2>Sessão</h2>
-              <p class="texto-suave">Os teus dados ficam guardados na conta e aparecem em todos os dispositivos.</p>
-              <div class="def-botoes">
-                <button type="button" class="botao" id="ver-termos">Termos de Utilização</button>
-                <button type="button" class="botao botao-perigo" id="botao-sair">Terminar sessão</button>
-              </div>
+              <button type="button" class="botao-link def-termos" id="ver-termos">Termos de Utilização</button>
             </div>
           </div>
         </section>
       </main>
     </div>
 
-    <dialog class="janela" id="janela-apagar-conta">
-      <h2>Apagar conta</h2>
-      <form class="formulario" id="form-apagar-conta">
-        <p class="texto-suave">Isto apaga para sempre a tua conta e todos os dados: movimentos, categorias, eventos, tarefas, foto e perfil, na nuvem e neste dispositivo. Não dá para desfazer.</p>
+    <dialog class="janela" id="janela-apagar-dados">
+      <h2>Apagar todos os dados</h2>
+      <form class="formulario" id="form-apagar-dados">
+        <p class="texto-suave">Isto apaga para sempre deste PC todos os teus dados: movimentos, categorias, eventos, tarefas, nome e foto. Não dá para desfazer.</p>
         <label class="termos-aceitar so-desktop" id="linha-apagar-backups">
           <input type="checkbox" name="backups" checked />
           <span>Apagar também os backups deste computador</span>

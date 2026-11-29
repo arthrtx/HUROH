@@ -75,7 +75,7 @@
             "displayLanguageSelector": true
         },
         "releaseInfo": {
-            "releaseNotes": "Widgets na área de trabalho.\n\n- Nova página Widgets com dois grupos: A tua conta (saldo do mês, perfil, agenda e movimentos do mês) e Utilitários (relógio, temperatura e bateria).\n- Os widgets ficam atrás das apps, não tapam os ícones do ambiente de trabalho e arrastam-se para onde quiseres.\n- A bateria mostra o PC e até 4 aparelhos Bluetooth ligados.\n- Iniciar com o Windows: escolhe se abre a janela, o menu lateral e os widgets.\n- Moeda: euro ou dólar, só muda o símbolo.\n- HUROH mais leve: menos processos e menos memória.\n- A animação de abertura já não aparece ao voltar de minimizado.\n- Termos e privacidade atualizados (temperatura da Open-Meteo)."
+            "releaseNotes": "O HUROH passa a guardar tudo só no teu PC.\n\n- Sem contas nem login com o Google: na primeira vez crias um perfil com o teu nome e, se quiseres, uma foto.\n- Os teus dados da versão anterior passam sozinhos para o PC na primeira abertura, com um backup antes.\n- Definições: exportar, importar e apagar todos os dados.\n- Temas novos: escolhe entre HUROH Midnight, Pink Sorbet e Draw Pop.\n- Os widgets podem ter um tema diferente do da app.\n- Termos e privacidade atualizados: sem servidores, fica tudo no teu computador."
         },
         "publish": [
             {

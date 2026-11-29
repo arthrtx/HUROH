@@ -1,7 +1,7 @@
 import { local } from './idioma.js';
-import { obterSessao, supabase } from './supabase.js';
+import { avatarIniciais, esperarMigracao, lerPerfil } from './conta.js';
 import * as bd from './bd.js';
-import { dataISO, escapar, euros, hora, intervaloDoMes } from './utils.js';
+import { dataISO, euros, hora, intervaloDoMes } from './utils.js';
 
 const huroh = window.huroh || {};
 const corpo = document.body;
@@ -204,25 +204,12 @@ setInterval(relogio, 15000);
 
 // conta
 // ======================================================
-let sessao = null;
-
-function avatarIniciais(nome) {
-    const iniciais = nome.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0].toUpperCase()).join('') || 'H';
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#2b2b31"/><text x="40" y="50" font-family="Inter, sans-serif" font-size="30" font-weight="800" fill="#f4f4f5" text-anchor="middle">${escapar(iniciais)}</text></svg>`;
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
-
 function carregarPerfil() {
-    let guardado = null;
-    try {
-        guardado = JSON.parse(localStorage.getItem('perfil-' + sessao.user.id));
-    } catch {}
-
-    const nome = guardado?.nome || sessao.user.email.split('@')[0];
-    const foto = guardado?.avatar || avatarIniciais(nome);
+    const perfil = lerPerfil();
+    const nome = perfil?.nome || 'HUROH';
+    const foto = perfil?.avatar || avatarIniciais(nome, 'H');
 
     document.getElementById('perfil-nome').textContent = nome;
-    document.getElementById('perfil-email').textContent = sessao.user.email;
     document.getElementById('avatar-painel').src = foto;
     document.getElementById('avatar-trilho').src = foto;
 }
@@ -331,7 +318,6 @@ async function carregarEvento() {
 let ultimaAtualizacao = 0;
 
 async function atualizarTudo(forcar = false) {
-    if (!sessao) return;
     if (!forcar && Date.now() - ultimaAtualizacao < 15000) return;
     ultimaAtualizacao = Date.now();
 
@@ -341,40 +327,15 @@ async function atualizarTudo(forcar = false) {
 
 // início
 // ======================================================
-sessao = await obterSessao();
+await esperarMigracao();
+await bd.abrirBd();
+carregarPerfil();
+await atualizarTudo(true);
 
-if (!sessao) {
-    document.getElementById('avatar-trilho').src = avatarIniciais('H');
-    document.getElementById('avatar-painel').src = avatarIniciais('H');
-} else {
-    await bd.abrirBd(sessao.user);
-    carregarPerfil();
-    await atualizarTudo(true);
-
-    // a janela principal grava os dados; aqui só se lê
-    document.addEventListener('dados-alterados', () => atualizarTudo(true));
-
-    // ao ligar o computador só o menu está aberto: é ele que vai buscando o que muda (só o carrega se precisar)
-    let sinc = null;
-    let ligada = false;
-    const sincronizarSozinho = async ligado => {
-        ligada = ligado;
-        if (!ligado && !sinc) return;
-        sinc ||= await import('./sincronizar.js');
-        sinc.sincronizacaoLeve(sessao.user, ligada);
-    };
-    huroh.aoSincronizarSozinho?.(sincronizarSozinho);
-    setTimeout(async () => {
-        if (await huroh.sincronizarSozinho?.()) sincronizarSozinho(true);
-    }, 2000);
-    document.addEventListener('menu-aberto', () => sinc?.sincronizarSeAntigo());
-    setInterval(() => atualizarTudo(true), 60000);
-}
+// a janela principal e os widgets gravam os dados; aqui só se lê
+document.addEventListener('dados-alterados', () => atualizarTudo(true));
+setInterval(() => atualizarTudo(true), 60000);
 
 window.addEventListener('storage', evento => {
-    if (evento.key === 'perfil-atualizado' && sessao) carregarPerfil();
-});
-
-supabase.auth.onAuthStateChange((_evento, novaSessao) => {
-    if (Boolean(novaSessao) !== Boolean(sessao)) location.reload();
+    if (evento.key === 'perfil-atualizado') carregarPerfil();
 });

@@ -1,38 +1,10 @@
-import { supabase } from './supabase.js';
-import { aviso, escapar } from './utils.js';
-import { reduzirImagem } from './definicoes.js';
+import { aviso, reduzirImagem } from './utils.js';
+import { avatarIniciais, guardarPerfil, lerPerfil } from './conta.js';
 
-let utilizador;
 let perfil = { nome: '', avatar: null };
 
 export function perfilAtual() {
     return perfil;
-}
-
-
-function avatarIniciais(nome) {
-    const iniciais = nome.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0].toUpperCase()).join('') || '?';
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
-        <rect width="80" height="80" fill="#2b2b31"/>
-        <text x="40" y="50" font-family="Inter, sans-serif" font-size="30" font-weight="800" fill="#f4f4f5" text-anchor="middle">${escapar(iniciais)}</text>
-    </svg>`;
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
-
-// fica guardado no PC para abrir sem internet e para o menu lateral
-function avisarOutrasJanelas() {
-    try {
-        localStorage.setItem('perfil-' + utilizador.id, JSON.stringify(perfil));
-        localStorage.setItem('perfil-atualizado', String(Date.now()));
-    } catch {}
-}
-
-function perfilGuardado() {
-    try {
-        return JSON.parse(localStorage.getItem('perfil-' + utilizador.id));
-    } catch {
-        return null;
-    }
 }
 
 function mostrarPerfil() {
@@ -49,62 +21,52 @@ function mostrarPerfil() {
     document.getElementById('perfil-nome-painel').textContent = perfil.nome;
     const titular = document.getElementById('cc-titular');
     if (titular) titular.textContent = perfil.nome.toUpperCase();
-    document.getElementById('perfil-email-painel').textContent = utilizador.email;
 }
 
 
-// carregar e guardar
+// carregar e guardar (fica tudo neste PC)
 // ======================================================
-export async function carregarPerfil(dono) {
-    utilizador = dono;
-
-    const { data, error } = await supabase
-        .from('profiles')
-        .select('display_name, avatar_url')
-        .eq('id', utilizador.id)
-        .single();
-
-    const guardado = perfilGuardado();
-    perfil = error && guardado ? guardado : {
-        nome: data?.display_name || utilizador.email.split('@')[0],
-        avatar: data?.avatar_url || null,
-    };
-
+export function carregarPerfil() {
+    perfil = lerPerfil() || { nome: '', avatar: null };
     mostrarPerfil();
-    if (!error) avisarOutrasJanelas();
     return perfil;
 }
 
-export async function guardarNome(nome) {
-    const { error } = await supabase.from('profiles').update({ display_name: nome }).eq('id', utilizador.id);
+function gravar() {
+    try {
+        guardarPerfil(perfil);
+        return true;
+    } catch {
+        return false;
+    }
+}
 
-    if (error) return false;
-
+export function guardarNome(nome) {
+    if (!nome) return false;
+    const antes = perfil.nome;
     perfil.nome = nome;
+    if (!gravar()) {
+        perfil.nome = antes;
+        return false;
+    }
     mostrarPerfil();
-    avisarOutrasJanelas();
     return true;
 }
 
 async function mudarFoto(ficheiro) {
-    const dataUrl = await reduzirImagem(ficheiro, 400);
-    const blob = await (await fetch(dataUrl)).blob();
-    const caminho = `${utilizador.id}/avatar.jpg`;
-
-    const { error } = await supabase.storage
-        .from('avatars')
-        .upload(caminho, blob, { upsert: true, contentType: 'image/jpeg' });
-
-    if (error) throw error;
-
-    const { data } = supabase.storage.from('avatars').getPublicUrl(caminho);
-    const url = `${data.publicUrl}?v=${Date.now()}`;
-
-    const { error: erroPerfil } = await supabase.from('profiles').update({ avatar_url: url }).eq('id', utilizador.id);
-    if (erroPerfil) throw erroPerfil;
-    perfil.avatar = url;
+    const antes = perfil.avatar;
+    perfil.avatar = await reduzirImagem(ficheiro, 400);
+    if (!gravar()) {
+        perfil.avatar = antes;
+        throw new Error('sem espaço');
+    }
     mostrarPerfil();
-    avisarOutrasJanelas();
+}
+
+function tirarFoto() {
+    perfil.avatar = null;
+    gravar();
+    mostrarPerfil();
 }
 
 
@@ -126,5 +88,10 @@ export function iniciarPerfil() {
         }
 
         campo.value = '';
+    });
+
+    document.getElementById('tirar-avatar')?.addEventListener('click', () => {
+        tirarFoto();
+        aviso('Foto removida.');
     });
 }

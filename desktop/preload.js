@@ -35,10 +35,8 @@ contextBridge.exposeInMainWorld('huroh', {
     aoAtualizacao: funcao => ipcRenderer.on('atualizacao', (_evento, estado) => funcao(estado)),
     guardarBackup: (dia, conteudo) => ipcRenderer.invoke('guardar-backup', dia, conteudo),
     apagarBackups: () => ipcRenderer.invoke('apagar-backups'),
-    prepararGoogle: () => ipcRenderer.invoke('google-preparar'),
-    abrirGoogle: url => ipcRenderer.send('google-abrir', url),
     alturaLogin: altura => ipcRenderer.send('altura-login', altura),
-    aoEntrarGoogle: funcao => ipcRenderer.on('google-resultado', (_evento, sessao) => funcao(sessao)),
+    migrado: () => ipcRenderer.send('migrado'),
 
     aoNavegar: funcao => ipcRenderer.on('navegar', (_evento, pagina) => funcao(pagina)),
     aoAcao: funcao => ipcRenderer.on('acao', (_evento, acao) => funcao(acao)),
@@ -49,8 +47,6 @@ contextBridge.exposeInMainWorld('huroh', {
     aoMostrarJanela: funcao => ipcRenderer.on('janela-mostrada', () => funcao()),
     aoMudarLateral: funcao => ipcRenderer.on('lateral-mudou', (_evento, visivel) => funcao(visivel)),
     aoMudarWidgets: funcao => ipcRenderer.on('widgets-mudou', (_evento, estado) => funcao(estado)),
-    sincronizarSozinho: () => ipcRenderer.invoke('sincronizar-sozinho'),
-    aoSincronizarSozinho: funcao => ipcRenderer.on('sincronizar-sozinho', (_evento, ligado) => funcao(ligado)),
 });
 
 

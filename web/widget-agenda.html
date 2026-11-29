@@ -2,7 +2,7 @@
 <html lang="pt">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://mkcqjgvradohwlkunepi.supabase.co https://lh3.googleusercontent.com; connect-src 'self' data: https://mkcqjgvradohwlkunepi.supabase.co wss://mkcqjgvradohwlkunepi.supabase.co" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' data:" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HUROH · Agenda</title>
     <link rel="stylesheet" href="css/widget-conta.css" />
@@ -45,7 +45,6 @@
         <button type="button" class="botao-hoje" id="hoje">Hoje</button>
         <button type="button" id="seguinte" aria-label="Dia seguinte"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
       </div>
-      <p class="sem-sessao escondido" id="sem-sessao">Entra no HUROH para veres a agenda.</p>
     </article>
 
     <script type="module" src="js/widget-agenda.js"></script>

@@ -1,50 +1,21 @@
-import { obterSessao, supabase } from './supabase.js';
 import * as bd from './bd.js';
+import { UTILIZADOR, esperarMigracao } from './conta.js';
 
-const huroh = window.huroh || {};
 
-
-// o que os widgets da conta têm em comum: sessão, dados do PC e sincronização
+// o que os widgets da conta têm em comum: os dados deste PC
 // ======================================================
 // "atualizar" desenha o widget; "tabelas" diz que mudanças o fazem redesenhar
 export async function abrirConta(atualizar, tabelas) {
-    const sessao = await obterSessao();
-
-    supabase.auth.onAuthStateChange((_evento, novaSessao) => {
-        if (Boolean(novaSessao) !== Boolean(sessao)) location.reload();
-    });
-
-    if (!sessao) {
-        document.getElementById('sem-sessao')?.classList.remove('escondido');
-        return null;
-    }
-
-    await bd.abrirBd(sessao.user);
-    await atualizar(sessao);
+    await esperarMigracao();
+    await bd.abrirBd();
+    await atualizar(UTILIZADOR);
 
     document.addEventListener('dados-alterados', evento => {
-        if (tabelas.includes(evento.detail)) atualizar(sessao);
+        if (tabelas.includes(evento.detail)) atualizar(UTILIZADOR);
     });
-    setInterval(() => atualizar(sessao), 60000);
+    setInterval(() => atualizar(UTILIZADOR), 60000);
 
-    // sem a janela principal nem o menu lateral, é um destes widgets que vai buscando o que muda
-    let sinc = null;
-    let ligada = false;
-    const sincronizarSozinho = async ligado => {
-        ligada = ligado;
-        if (!ligado && !sinc) return;
-        sinc ||= await import('./sincronizar.js');
-        sinc.sincronizacaoLeve(sessao.user, ligada);
-    };
-    huroh.aoSincronizarSozinho?.(sincronizarSozinho);
-    setTimeout(async () => {
-        if (await huroh.sincronizarSozinho?.()) sincronizarSozinho(true);
-    }, 2000);
-    document.addEventListener('fila-alterada', () => {
-        if (ligada) sinc?.sincronizar(false);
-    });
-
-    return sessao;
+    return UTILIZADOR;
 }
 
 export function primeiraMaiuscula(texto) {

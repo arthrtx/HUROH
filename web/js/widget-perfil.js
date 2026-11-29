@@ -1,18 +1,11 @@
-import { escapar } from './utils.js';
 import { iniciarWidget } from './widget-base.js';
-import { abrirConta } from './widget-conta.js';
+import { avatarIniciais, esperarMigracao, lerPerfil, nomeDeUtilizador } from './conta.js';
 
 iniciarWidget('perfil');
 
 
 // perfil: o banner escolhido na galeria, a foto do HUROH e o nome
 // ======================================================
-function avatarIniciais(nome) {
-    const iniciais = nome.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0].toUpperCase()).join('') || 'H';
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#2b2b31"/><text x="40" y="50" font-family="Inter, sans-serif" font-size="30" font-weight="800" fill="#f4f4f5" text-anchor="middle">${escapar(iniciais)}</text></svg>`;
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
-
 function ler(chave) {
     try {
         return localStorage.getItem(chave);
@@ -21,16 +14,12 @@ function ler(chave) {
     }
 }
 
-function mostrarPerfil(sessao) {
-    let guardado = null;
-    try {
-        guardado = JSON.parse(ler('perfil-' + sessao.user.id));
-    } catch {}
-
-    const nome = guardado?.nome || sessao.user.email.split('@')[0];
+function mostrarPerfil() {
+    const perfil = lerPerfil();
+    const nome = perfil?.nome || 'HUROH';
     document.getElementById('nome').textContent = nome;
-    document.getElementById('utilizador').textContent = '@' + sessao.user.email.split('@')[0];
-    document.getElementById('foto').src = guardado?.avatar || avatarIniciais(nome);
+    document.getElementById('utilizador').textContent = nomeDeUtilizador(nome);
+    document.getElementById('foto').src = perfil?.avatar || avatarIniciais(nome, 'H');
 }
 
 // sem banner escolhido fica a aura de cores do HUROH
@@ -57,9 +46,10 @@ document.getElementById('mudar-tema').addEventListener('click', () => {
 // ======================================================
 mostrarBanner();
 
-const sessao = await abrirConta(async conta => mostrarPerfil(conta), []);
+await esperarMigracao();
+mostrarPerfil();
 
 window.addEventListener('storage', evento => {
     if (evento.key === 'banner-perfil') mostrarBanner();
-    if (evento.key === 'perfil-atualizado' && sessao) mostrarPerfil(sessao);
+    if (evento.key === 'perfil-atualizado') mostrarPerfil();
 });

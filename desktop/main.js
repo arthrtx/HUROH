@@ -1,8 +1,6 @@
 const { app, BrowserWindow, Menu, Tray, ipcMain, net, protocol, screen, session, shell } = require('electron');
 const { execFile, spawn } = require('node:child_process');
-const crypto = require('node:crypto');
 const fs = require('node:fs');
-const http = require('node:http');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
@@ -120,7 +118,7 @@ if (!app.requestSingleInstanceLock()) {
                 criarLateral(true);
             }
             if (abreWidgets) comWidgets.forEach(criarWidget);
-            if (arranque.janela || !(arranque.lateral || abreWidgets)) criarJanela();
+            if (arranque.janela || !config.local || !(arranque.lateral || abreWidgets)) criarJanela();
         } else {
             criarJanela();
             comWidgets.forEach(criarWidget);
@@ -211,8 +209,6 @@ function criarJanela() {
     });
 
     // só aparece já desenhada; o menu lateral só é criado quando o dashboard acabar de abrir
-    // a janela passa a sincronizar: o menu lateral para
-    avisarSincronizacao();
 
     janela.once('ready-to-show', () => {
         trazerParaFrente();
@@ -229,9 +225,9 @@ function criarJanela() {
 
     janela.webContents.on('did-navigate', (_evento, url) => {
         estiloInvisivel = null;
-        ajustarTamanho(url.includes('login.html'));
+        ajustarTamanho(url.includes('comecar.html'));
     });
-    janela.webContents.on('did-finish-load', () => ajustarTamanho(janela.webContents.getURL().includes('login.html')));
+    janela.webContents.on('did-finish-load', () => ajustarTamanho(janela.webContents.getURL().includes('comecar.html')));
 
     janela.webContents.on('did-fail-load', (_evento, codigo) => {
         if (codigo !== -3) setTimeout(() => janela?.loadURL('app://huroh/index.html'), 1500);
@@ -278,13 +274,12 @@ function criarJanela() {
     janela.on('closed', () => {
         clearTimeout(fechoJanela);
         janela = null;
-        avisarSincronizacao();
     });
     janela.loadURL('app://huroh/index.html');
 }
 
 // escondida, a janela principal ocupa memória sem fazer nada: ao fim de 30 s fecha-se de vez
-// (o menu lateral ou os widgets passam a sincronizar) e volta a abrir-se quando for precisa
+// e volta a abrir-se quando for precisa
 let fechoJanela = null;
 let aoAbrirJanela = null;
 
@@ -356,11 +351,11 @@ function podeUsarOpacidade() {
     return String(app.getGPUFeatureStatus().gpu_compositing).startsWith('enabled');
 }
 
-// a janela de login fica com a altura do conteúdo (a página diz quanto precisa)
+// a janela de criar o perfil fica com a altura do conteúdo (a página diz quanto precisa)
 let alturaLogin = 600;
 
 function ajustarAlturaLogin(altura) {
-    if (!janela || !janela.webContents.getURL().includes('login.html')) return;
+    if (!janela || !janela.webContents.getURL().includes('comecar.html')) return;
     const area = screen.getPrimaryDisplay().workArea;
     alturaLogin = Math.round(Math.min(Math.max(altura, 320), area.height - 40));
     const atual = janela.getBounds();
@@ -392,20 +387,6 @@ function ajustarTamanho(login) {
         height: altura,
     });
     janela.setResizable(false);
-}
-
-// sem a janela principal, sincroniza o menu lateral; sem ele, o primeiro widget aberto
-function quemSincroniza() {
-    if (janela) return null;
-    if (lateral && !lateral.isDestroyed() && !lateralDorme) return lateral;
-    return widgetsQueSincronizam()[0] || null;
-}
-
-function avisarSincronizacao() {
-    const dono = quemSincroniza();
-    [lateral, ...widgetsQueSincronizam()].forEach(outra => {
-        if (outra && !outra.isDestroyed()) outra.webContents.send('sincronizar-sozinho', outra === dono);
-    });
 }
 
 // a janela do HUROH abre sempre por cima de tudo (o Windows às vezes não deixa uma app vir para a frente
@@ -553,9 +534,7 @@ function criarLateral(apresentar = false) {
                 lateral = null;
                 lateralDorme = false;
             }
-            avisarSincronizacao();
         });
-        avisarSincronizacao();
     }, () => !lateral);
 }
 
@@ -592,14 +571,12 @@ function adormecerLateral() {
     lateralDorme = true;
     lateral.webContents.loadURL('app://huroh/lateral-dorme.html');
     lateral.setIgnoreMouseEvents(true, { forward: true });
-    avisarSincronizacao();
 }
 
 function acordarLateral() {
     if (!lateralDorme || !lateral || lateral.isDestroyed()) return;
     lateralDorme = false;
     usoLateral = Date.now();
-    lateral.webContents.once('did-finish-load', () => avisarSincronizacao());
     lateral.webContents.loadURL('app://huroh/lateral.html');
 }
 
@@ -660,13 +637,6 @@ const widgets = {};
 
 function widgetsAbertos() {
     return Object.values(widgets).filter(widget => !widget.isDestroyed());
-}
-
-// só os widgets que mostram dados da conta é que sincronizam
-function widgetsQueSincronizam() {
-    return Object.entries(widgets)
-        .filter(([nome, widget]) => WIDGETS[nome].conta && !widget.isDestroyed())
-        .map(([, widget]) => widget);
 }
 
 function widgetAberto(nome) {
@@ -771,7 +741,6 @@ function prepararWidget(nome, widget) {
         widget.setSkipTaskbar(true);
         mandarParaFundo(widget);
         setTimeout(() => arrumarWidget(nome), 1500);
-        avisarSincronizacao();
         avisarWidgets();
     };
     widget.once('ready-to-show', mostrar);
@@ -780,7 +749,6 @@ function prepararWidget(nome, widget) {
     widget.on('closed', () => {
         if (widgets[nome] === widget) delete widgets[nome];
         if (arrasto?.nome === nome) pararArrasto();
-        avisarSincronizacao();
     });
 }
 
@@ -1619,7 +1587,7 @@ function apresentarLateral() {
 
     const limites = lateral.getBounds();
     let origem = null;
-    if (janela && janela.isVisible() && !janela.isMinimized() && !janela.webContents.getURL().includes('login.html')) {
+    if (janela && janela.isVisible() && !janela.isMinimized() && !janela.webContents.getURL().includes('comecar.html')) {
         const caixa = janela.getBounds();
         origem = { x: caixa.x - limites.x, y: caixa.y + caixa.height / 2 - limites.y };
     }
@@ -1849,8 +1817,6 @@ function ligarMensagens() {
 
     ouvir('mostrar-lateral', (_evento, visivel) => mostrarLateral(Boolean(visivel)));
     ipcMain.handle('estado-lateral', evento => daApp(evento) && lateralVisivel());
-    // sem a janela principal aberta, é o menu lateral que mantém os dados em dia
-    ipcMain.handle('sincronizar-sozinho', evento => daApp(evento) && BrowserWindow.fromWebContents(evento.sender) === quemSincroniza());
 
     // widgets: só o próprio widget se pode arrastar ou abrir o seu menu
     const doWidget = (evento, nome) => typeof nome === 'string' && widgetAberto(nome) &&
@@ -1918,8 +1884,10 @@ function ligarMensagens() {
         return apagarBackups();
     });
 
-    ipcMain.handle('google-preparar', evento => daApp(evento) && prepararGoogle(evento.sender));
-    ouvir('google-abrir', (_evento, url) => abrirGoogle(url));
+    // a 0.5 já passou os dados do Supabase para este PC: daqui em diante a janela não tem de abrir no arranque
+    ouvir('migrado', evento => {
+        if (BrowserWindow.fromWebContents(evento.sender) === janela) guardarConfig({ local: true });
+    });
     ouvir('altura-login', (evento, altura) => {
         if (BrowserWindow.fromWebContents(evento.sender) === janela && Number.isFinite(altura)) ajustarAlturaLogin(altura);
     });
@@ -1933,100 +1901,16 @@ function ligarMensagens() {
 }
 
 
-// entrar com o Google
-// ======================================================
-// o login abre no navegador do PC; no fim o Supabase volta a arthrtx.github.io/HUROH/conta.html, que reencaminha para
-// http://127.0.0.1:53682/google/<código>, onde esta pequena página entrega a sessão à app
-const SUPABASE = 'https://mkcqjgvradohwlkunepi.supabase.co';
-const PORTA_GOOGLE = 53682;
-let servidorGoogle = null;
-
-const PAGINA_GOOGLE = `<!doctype html><html lang="pt"><meta charset="utf-8"><title>HUROH</title>
-<body style="font-family:system-ui,sans-serif;background:#111113;color:#f4f4f5;display:grid;place-items:center;height:100vh;margin:0">
-<p id="t">A voltar para o HUROH...</p>
-<script>
-const corpo = location.hash.slice(1) + '&' + location.search.slice(1);
-history.replaceState(null, '', location.pathname);
-fetch(location.pathname + '/fim', { method: 'POST', body: corpo })
-    .then(r => r.text()).then(texto => {
-        document.getElementById('t').textContent = texto;
-        setTimeout(() => window.close(), 1200);
-    });
-</script></body></html>`;
-
-function fecharGoogle() {
-    servidorGoogle?.close();
-    servidorGoogle = null;
-}
-
-function prepararGoogle(destino) {
-    fecharGoogle();
-    const codigo = crypto.randomBytes(16).toString('hex');
-    const caminho = `/google/${codigo}`;
-
-    servidorGoogle = http.createServer((pedido, resposta) => {
-        if (pedido.method === 'GET' && pedido.url.split('?')[0] === caminho) {
-            resposta.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-            resposta.end(PAGINA_GOOGLE);
-            return;
-        }
-
-        if (pedido.method !== 'POST' || pedido.url !== caminho + '/fim') {
-            resposta.writeHead(404);
-            resposta.end();
-            return;
-        }
-
-        let corpo = '';
-        pedido.on('data', parte => {
-            corpo += parte;
-            if (corpo.length > 20000) pedido.destroy();
-        });
-        pedido.on('end', () => {
-            const dados = new URLSearchParams(corpo);
-            const sessao = {
-                access_token: dados.get('access_token'),
-                refresh_token: dados.get('refresh_token'),
-            };
-            const correu = Boolean(sessao.access_token && sessao.refresh_token);
-
-            resposta.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-            resposta.end(correu ? 'Pronto, já entraste no HUROH. Este separador pode ser fechado.' : 'Não foi possível entrar. Volta ao HUROH e tenta outra vez.');
-
-            if (!destino.isDestroyed()) destino.send('google-resultado', correu ? sessao : null);
-            mostrarJanela();
-            fecharGoogle();
-        });
-    });
-
-    servidorGoogle.on('error', () => {
-        if (!destino.isDestroyed()) destino.send('google-resultado', null);
-        fecharGoogle();
-    });
-    servidorGoogle.listen(PORTA_GOOGLE, '127.0.0.1');
-
-    const este = servidorGoogle;
-    setTimeout(() => { if (servidorGoogle === este) fecharGoogle(); }, 5 * 60 * 1000);
-
-    // o Supabase só aceita voltar ao site do HUROH; a página conta.html reencaminha para aqui
-    return `https://arthrtx.github.io/HUROH/conta.html?app=${encodeURIComponent(`http://127.0.0.1:${PORTA_GOOGLE}${caminho}`)}`;
-}
-
-function abrirGoogle(url) {
-    if (servidorGoogle && typeof url === 'string' && url.startsWith(SUPABASE + '/auth/v1/authorize?')) {
-        shell.openExternal(url);
-    }
-}
-
-
 // backups
 // ======================================================
 const MAXIMO_BACKUPS = 14;
 
 const TAMANHO_MAXIMO = 50 * 1024 * 1024;
 
+// os backups diários chamam-se huroh-<dia>.json; os de antes da migração ou de importar dados têm um nome a mais
+// (huroh-<dia>-antes-0.5.json) e não contam para o limite dos 14
 function guardarBackup(dia, conteudo) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(dia)) return false;
+    if (!/^\d{4}-\d{2}-\d{2}(-antes-0\.5|-antes-de-importar)?$/.test(dia)) return false;
     if (typeof conteudo !== 'string' || conteudo.length > TAMANHO_MAXIMO) return false;
 
     try {
@@ -2047,12 +1931,12 @@ function guardarBackup(dia, conteudo) {
 }
 
 
-// ao apagar a conta, o utilizador pode apagar também os backups deste PC
+// ao apagar todos os dados, o utilizador pode apagar também os backups deste PC
 function apagarBackups() {
     try {
         const pasta = path.join(app.getPath('documents'), 'HUROH', 'backups');
         fs.readdirSync(pasta)
-            .filter(nome => /^huroh-\d{4}-\d{2}-\d{2}\.json$/.test(nome))
+            .filter(nome => /^huroh-\d{4}-\d{2}-\d{2}(-antes-0\.5|-antes-de-importar)?\.json$/.test(nome))
             .forEach(nome => fs.unlinkSync(path.join(pasta, nome)));
         return true;
     } catch {

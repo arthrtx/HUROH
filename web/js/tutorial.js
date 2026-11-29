@@ -43,8 +43,8 @@ const PASSOS = [
     {
         pagina: 'dashboard',
         alvo: '#botao-perfil',
-        titulo: 'A tua conta',
-        texto: 'Vê o teu perfil, vai às definições ou termina a sessão.',
+        titulo: 'O teu perfil',
+        texto: 'Vê o teu perfil, vai às definições ou personaliza os widgets.',
     },
     {
         pagina: 'financas',
@@ -80,7 +80,7 @@ const PASSOS = [
         pagina: 'definicoes',
         alvo: '.definicoes-grelha',
         titulo: 'Definições',
-        texto: 'Muda a tua foto, o tema e o idioma, ativa as notificações, exporta os dados ou apaga a conta.',
+        texto: 'Muda a tua foto, o tema e o idioma, ativa as notificações e exporta, importa ou apaga os teus dados.',
     },
     {
         pagina: 'definicoes',

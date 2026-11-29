@@ -1,45 +1,46 @@
 export const TABELAS = ['categories', 'transactions', 'events', 'tasks'];
 
 let bd = null;
-let dono = null;
-let ordem = Date.now();
+let aApagar = false;
 const canal = 'BroadcastChannel' in window ? new BroadcastChannel('huroh-dados') : null;
+export const NOME_BD = 'huroh';
 
 
 // abrir
 // ======================================================
-export function apagarBd() {
-    if (!bd) return Promise.resolve();
-    const nome = bd.name;
-    bd.close();
-    bd = null;
-    return new Promise(resolver => {
-        const pedido = indexedDB.deleteDatabase(nome);
-        pedido.onsuccess = pedido.onerror = pedido.onblocked = () => resolver();
-    });
-}
-
-export function abrirBd(utilizador) {
-    dono = utilizador;
-
+export function abrirBd() {
+    if (bd) return Promise.resolve();
     return new Promise((resolver, rejeitar) => {
-        const pedido = indexedDB.open('huroh-' + utilizador.id, 1);
+        const pedido = indexedDB.open(NOME_BD, 1);
 
         pedido.onupgradeneeded = () => {
             const base = pedido.result;
             TABELAS.forEach(tabela => base.createObjectStore(tabela, { keyPath: 'id' }));
-            base.createObjectStore('fila', { keyPath: 'chave' });
             base.createObjectStore('meta');
         };
 
         pedido.onsuccess = () => {
             bd = pedido.result;
-            // outra janela está a apagar os dados (terminar sessão): larga a ligação
-            bd.onversionchange = () => bd.close();
+            // outra janela está a apagar os dados: larga a ligação e volta a abrir já com a base vazia
+            bd.onversionchange = () => {
+                pedido.result.close();
+                bd = null;
+                if (!aApagar) setTimeout(() => location.reload(), 1500);
+            };
             resolver();
         };
 
         pedido.onerror = () => rejeitar(pedido.error);
+    });
+}
+
+export function apagarBd() {
+    aApagar = true;
+    bd?.close();
+    bd = null;
+    return new Promise(resolver => {
+        const pedido = indexedDB.deleteDatabase(NOME_BD);
+        pedido.onsuccess = pedido.onerror = pedido.onblocked = () => resolver();
     });
 }
 
@@ -62,16 +63,7 @@ export function avisarMudanca(tabela, deOutraJanela = false) {
     if (!deOutraJanela) canal?.postMessage(tabela);
 }
 
-// "fila" quer dizer que outra janela (um widget, por exemplo) gravou algo: quem sincroniza envia-o já
-canal?.addEventListener('message', evento => {
-    if (evento.data === 'fila') document.dispatchEvent(new CustomEvent('fila-alterada'));
-    else avisarMudanca(evento.data, true);
-});
-
-function avisarFila() {
-    document.dispatchEvent(new CustomEvent('fila-alterada'));
-    canal?.postMessage('fila');
-}
+canal?.addEventListener('message', evento => avisarMudanca(evento.data, true));
 
 
 // ler
@@ -93,105 +85,47 @@ export function guardarMeta(chave, valor) {
 }
 
 
-// escrever (fica logo no PC e entra na fila para o Supabase)
+// escrever
 // ======================================================
-async function porNaFila(tabela, operacao, linha) {
-    const chave = `${tabela}:${linha.id}`;
-    const antiga = await pedir('fila', 'readonly', loja => loja.get(chave));
-    const posicao = operacao === 'guardar' && antiga ? antiga.ordem : ++ordem;
-    await pedir('fila', 'readwrite', loja => { loja.put({ chave, tabela, operacao, linha, ordem: posicao }); });
-}
-
 export async function guardar(tabela, id, dados) {
     const antiga = id ? await obter(tabela, id) : null;
     const linha = antiga
         ? { ...antiga, ...dados }
-        : { id: crypto.randomUUID(), user_id: dono.id, created_at: new Date().toISOString(), ...dados };
+        : { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...dados };
 
     await pedir(tabela, 'readwrite', loja => { loja.put(linha); });
-    await porNaFila(tabela, 'guardar', linha);
     avisarMudanca(tabela);
-    avisarFila();
     return linha;
 }
 
 export async function apagar(tabela, id) {
     await pedir(tabela, 'readwrite', loja => { loja.delete(id); });
 
-    // no Supabase os movimentos ficam sem categoria; aqui faz-se o mesmo
+    // os movimentos da categoria apagada ficam sem categoria
     if (tabela === 'categories') {
         const movimentos = (await listar('transactions')).filter(m => m.category_id === id);
-        for (const movimento of movimentos) {
-            movimento.category_id = null;
-            await pedir('transactions', 'readwrite', loja => { loja.put(movimento); });
-            const pendente = await pedir('fila', 'readonly', loja => loja.get(`transactions:${movimento.id}`));
-            if (pendente) await porNaFila('transactions', pendente.operacao, movimento);
-        }
+        await pedir('transactions', 'readwrite', loja => {
+            movimentos.forEach(movimento => loja.put({ ...movimento, category_id: null }));
+        });
         if (movimentos.length) avisarMudanca('transactions');
     }
 
-    await porNaFila(tabela, 'apagar', { id });
     avisarMudanca(tabela);
-    avisarFila();
 }
 
-
-// fila de envio
-// ======================================================
-export async function lerFila() {
-    const fila = await pedir('fila', 'readonly', loja => loja.getAll());
-    return fila.sort((a, b) => a.ordem - b.ordem);
-}
-
-export function tirarDaFila(item) {
-    // só sai se não tiver mudado entretanto
-    return pedir('fila', 'readwrite', loja => {
-        const pedido = loja.get(item.chave);
-        pedido.onsuccess = () => {
-            if (pedido.result && JSON.stringify(pedido.result) === JSON.stringify(item)) loja.delete(item.chave);
-        };
-    });
-}
-
-
-// receber do Supabase (o que está na fila não é tocado)
-// ======================================================
-export async function substituir(tabela, linhas) {
-    const pendentes = new Set((await lerFila()).filter(f => f.tabela === tabela).map(f => f.linha.id));
-    const atuais = await listar(tabela);
-    const porId = new Map(atuais.map(l => [l.id, l]));
-    let mudou = false;
-
-    await pedir(tabela, 'readwrite', loja => {
-        const novas = new Set();
-        linhas.forEach(linha => {
-            novas.add(linha.id);
-            if (pendentes.has(linha.id)) return;
-            if (JSON.stringify(porId.get(linha.id)) !== JSON.stringify(linha)) {
-                loja.put(linha);
-                mudou = true;
-            }
+// troca tudo de uma vez (migração e importar dados)
+export async function substituirTudo(tabelas) {
+    await new Promise((resolver, rejeitar) => {
+        const transacao = bd.transaction(TABELAS, 'readwrite');
+        TABELAS.forEach(tabela => {
+            const loja = transacao.objectStore(tabela);
+            loja.clear();
+            (tabelas[tabela] || []).forEach(linha => { if (linha?.id) loja.put(linha); });
         });
-        atuais.forEach(linha => {
-            if (!novas.has(linha.id) && !pendentes.has(linha.id)) {
-                loja.delete(linha.id);
-                mudou = true;
-            }
-        });
+        transacao.oncomplete = resolver;
+        transacao.onerror = () => rejeitar(transacao.error);
     });
-
-    if (mudou) avisarMudanca(tabela);
-}
-
-export async function aplicarDeFora(tabela, linha, apagada) {
-    const pendente = await pedir('fila', 'readonly', loja => loja.get(`${tabela}:${linha.id}`));
-    if (pendente) return;
-
-    await pedir(tabela, 'readwrite', loja => {
-        if (apagada) loja.delete(linha.id);
-        else loja.put(linha);
-    });
-    avisarMudanca(tabela);
+    TABELAS.forEach(tabela => avisarMudanca(tabela));
 }
 
 

@@ -1,7 +1,8 @@
 import { local, t } from './idioma.js';
-import { obterSessao, supabase } from './supabase.js';
-import { abrirBd, lerMeta } from './bd.js';
-import { iniciarSincronizacao, sincronizar, terminarSessao } from './sincronizar.js';
+import { abrirBd } from './bd.js';
+import { UTILIZADOR, temPerfil } from './conta.js';
+import { migrar } from './migrar.js';
+import { criarCategoriasIniciais, iniciarBackups } from './dados.js';
 import './janela.js';
 import { exigirTermos, mostrarTermos } from './termos.js';
 import { icone } from './icones.js';
@@ -80,30 +81,23 @@ async function abrirJanela() {
 }
 
 
-// sessão
+// perfil: a 0.4 tinha conta no Supabase; os dados passam para este PC uma vez e depois é tudo local
 // ======================================================
-const session = await obterSessao();
+await migrar();
 
-if (!session) {
-    location.replace('login.html');
+if (!temPerfil()) {
+    location.replace('comecar.html');
     await new Promise(() => {});
 }
 
-const utilizador = session.user;
+const utilizador = UTILIZADOR;
 
-supabase.auth.onAuthStateChange(evento => {
-    if (evento === 'SIGNED_OUT') {
-        location.replace('login.html');
-    }
-});
-
-async function sair() {
-    await terminarSessao();
+// recusar os termos fecha a app (no navegador não há nada para fechar)
+function sair() {
+    window.huroh?.sair?.();
 }
 
-document.getElementById('menu-sair').addEventListener('click', sair);
 document.getElementById('ver-termos').addEventListener('click', mostrarTermos);
-document.getElementById('painel-sair').addEventListener('click', sair);
 
 
 // relógio e saudação
@@ -428,11 +422,11 @@ if (window.huroh?.desktop) {
 
 // arranque
 // ======================================================
-await abrirBd(utilizador);
-if (!(await lerMeta('ultima-sincronizacao'))) await sincronizar();
+await abrirBd();
+await criarCategoriasIniciais();
 
-await carregarPerfil(utilizador);
-iniciarPerfil(utilizador);
+carregarPerfil();
+iniciarPerfil();
 
 // a janela só aparece já desenhada; as animações de entrada começam quando ela estiver à vista
 function janelaVisivel() {
@@ -453,7 +447,7 @@ requestAnimationFrame(abrirJanela);
 
 await exigirTermos(sair);
 
-iniciarDefinicoes(utilizador, perfilAtual());
+iniciarDefinicoes(perfilAtual());
 iniciarTopo();
 iniciarVersao();
 await iniciarCategorias();
@@ -464,7 +458,7 @@ iniciarCalendario();
 iniciarDashboard(perfilAtual);
 iniciarWidgets();
 iniciarNotificacoes();
-iniciarSincronizacao(utilizador);
+iniciarBackups();
 iniciarTutorial(utilizador);
 
 // o menu lateral só é criado depois das animações de entrada, para não as atrasar

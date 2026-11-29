@@ -16,7 +16,7 @@ function haAlgoAberto() {
 // corre antes dos outros atalhos, para saber o estado antes de fecharem alguma coisa
 window.addEventListener('keydown', evento => {
     if (evento.key !== 'Escape' || evento.repeat || !window.huroh?.janela) return;
-    if (location.pathname.endsWith('login.html')) return;
+    if (location.pathname.endsWith('comecar.html')) return;
 
     const campo = evento.target.closest?.('input, textarea, select, [contenteditable="true"]');
     if (campo && !campo.closest('dialog')) {

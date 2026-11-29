@@ -1,9 +1,9 @@
-const VERSAO = 'huroh-v10';
+const VERSAO = 'huroh-v11';
 
 const FICHEIROS = [
     './',
     './index.html',
-    './login.html',
+    './comecar.html',
     './manifest.json',
     './css/base.css',
     './css/componentes.css',
@@ -11,9 +11,10 @@ const FICHEIROS = [
     './css/paginas.css',
     './css/login.css',
     './js/app.js',
-    './js/auth.js',
-    './js/supabase.js',
-    './js/vendor/supabase.js',
+    './js/comecar.js',
+    './js/conta.js',
+    './js/migrar.js',
+    './js/dados.js',
     './js/icones.js',
     './js/perfil.js',
     './js/topo.js',
@@ -28,7 +29,6 @@ const FICHEIROS = [
     './js/calendario.js',
     './js/dashboard.js',
     './js/bd.js',
-    './js/sincronizar.js',
     './js/notificacoes.js',
     './js/idioma.js',
     './js/janela.js',
@@ -55,7 +55,7 @@ self.addEventListener('activate', evento => {
 });
 
 // ficheiros da app: tenta a rede primeiro (para ver sempre a versão nova) e usa a cache se estiver offline
-// os dados do Supabase nunca passam pela cache
+// (só os ficheiros do próprio HUROH; o resto não passa pela cache)
 self.addEventListener('fetch', evento => {
     const pedido = evento.request;
     const url = new URL(pedido.url);

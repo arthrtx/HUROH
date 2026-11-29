@@ -2,13 +2,13 @@
 <html lang="pt">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://mkcqjgvradohwlkunepi.supabase.co https://lh3.googleusercontent.com; connect-src 'self' data: https://mkcqjgvradohwlkunepi.supabase.co wss://mkcqjgvradohwlkunepi.supabase.co; worker-src 'self'; manifest-src 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="assets/icones/icone-192.png" />
     <link rel="apple-touch-icon" href="assets/icones/icone-192.png" />
-    <title>HUROH · Entrar</title>
+    <title>HUROH · Começar</title>
 
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/componentes.css" />
@@ -35,11 +35,22 @@
         <div class="logo"><span class="logo-marca"><svg class="marca-h" aria-hidden="true"><use href="#marca-h"/></svg></span><svg class="logo-nome-entrada" viewBox="0 0 734 160" role="img" aria-label="HUROH"><use href="#marca-nome"/></svg></div>
         <p class="entrada-slogan">Your life. In sync.</p>
 
-        <p class="entrada-texto">Entra ou cria a tua conta com o Google. Sem palavras-passe para decorar.</p>
+        <p class="entrada-texto">Cria o teu perfil. Fica tudo guardado neste PC, sem contas nem palavras-passe.</p>
 
-        <div class="entrar-google" id="bloco-google">
-          <button type="button" class="botao botao-google" id="entrar-google"><svg class="icone-google" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg> Continuar com Google</button>
-        </div>
+        <form class="formulario criar-perfil" id="form-comecar">
+          <label class="criar-perfil-foto" title="Escolher foto">
+            <img class="avatar avatar-grande" id="foto-previa" alt="" />
+            <span class="criar-perfil-mais" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+            <input type="file" id="escolher-foto" accept="image/jpeg,image/png,image/webp" class="escondido" />
+          </label>
+          <p class="criar-perfil-dica">Foto (opcional)</p>
+          <button type="button" class="botao-link escondido" id="tirar-foto">Tirar foto</button>
+          <label class="campo">
+            <span>Como te chamas?</span>
+            <input type="text" name="nome" maxlength="60" autocomplete="given-name" required />
+          </label>
+          <button type="submit" class="botao botao-principal">Começar</button>
+        </form>
 
         <p class="entrada-termos">Ao continuar, aceitas os <button type="button" class="botao-link" data-ver-termos>Termos de Utilização</button>.</p>
 
@@ -47,6 +58,6 @@
         <div class="led" aria-hidden="true"></div>
       </div>
     </main>
-    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/comecar.js"></script>
   </body>
 </html>

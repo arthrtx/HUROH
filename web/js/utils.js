@@ -121,3 +121,23 @@ export function aviso(texto, tipo = 'ok') {
         setTimeout(() => caixa.remove(), 300);
     }, 3000);
 }
+
+
+// imagens (fotos e banners)
+// ======================================================
+export function reduzirImagem(ficheiro, largura, tipo = 'image/jpeg') {
+    return new Promise((resolver, rejeitar) => {
+        const imagem = new Image();
+        imagem.onload = () => {
+            const escala = Math.min(1, largura / imagem.width);
+            const tela = document.createElement('canvas');
+            tela.width = Math.round(imagem.width * escala);
+            tela.height = Math.round(imagem.height * escala);
+            tela.getContext('2d').drawImage(imagem, 0, 0, tela.width, tela.height);
+            URL.revokeObjectURL(imagem.src);
+            resolver(tela.toDataURL(tipo, 0.82));
+        };
+        imagem.onerror = rejeitar;
+        imagem.src = URL.createObjectURL(ficheiro);
+    });
+}
