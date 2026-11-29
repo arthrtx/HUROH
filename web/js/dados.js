@@ -3,7 +3,7 @@ import { apagarPerfil, lerPerfil } from './conta.js';
 import { dataISO } from './utils.js';
 
 
-// categorias com que o HUROH começa (antes era o Supabase que as criava ao criar a conta)
+// categorias com que o HUROH começa
 // ======================================================
 const CATEGORIAS_INICIAIS = [
     ['Salário', 'income', '#3df2a0'],

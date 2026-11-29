@@ -129,7 +129,7 @@ export async function substituirTudo(tabelas) {
 }
 
 
-// contas do mês (antes eram funções no Supabase)
+// contas do mês
 // ======================================================
 export async function resumoFinanceiro(inicio, fim) {
     const movimentos = (await listar('transactions')).filter(m =>

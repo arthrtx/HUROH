@@ -1,55 +1,48 @@
-﻿HUROH Terms of Use and Data Protection
+﻿Terms of use and data protection for HUROH
 
 1. What HUROH is
-HUROH is a personal app to organise finances, calendar and tasks. It is only for recording and organising: it is not a bank, it does not move money and it does not give financial advice.
+HUROH is a personal app to organise your finances, calendar and tasks. It is only for keeping records and staying organised: it is not a bank, it does not move money and it does not give financial advice.
 
-2. Your account
-To use HUROH you need a Google account: your HUROH account is created the first time you sign in with Google. HUROH does not create or store passwords; access security (password, two-step verification) is managed by Google and is your responsibility, as is the information you record. You must be at least 16 years old or have permission from a parent or guardian.
+2. No accounts
+HUROH has no accounts, no passwords and no servers. The first time you open it you create a profile with your name and, if you want, a photo. That profile stays on your computer only.
 
-3. What data we keep
-Account: the name, email and photo of your Google account (you can change the name and photo in the app). We never have access to your Google password, Gmail or contacts.
-What you record: transactions, categories, events, tasks and app preferences.
+3. What data exists
+The name and photo of your profile, what you record (transactions, categories, events and tasks) and the app's preferences.
 We do not collect location, contacts, advertising data or usage statistics.
 
-4. What we use the data for
-Only to make the app work: to create and identify your account and to store and sync your information between your devices. The legal basis is the performance of this contract, that is, providing the service you asked for (GDPR, Article 6(1)(b); LGPD, Article 7, item V). We do not use the data for advertising, we do not sell it, we do not build profiles and we do not make automated decisions about you.
+4. Where it is stored
+Only on your computer: in the app's database and in a daily backup in Documents\HUROH\backups (the last 14 are kept). Nothing is sent to us or to anyone else, and we have no access to this data.
 
-5. Where it is stored
-In the cloud: on Supabase, on servers in the European Union (Ireland). Each account can only see its own data.
-On your computer: a local copy so the app opens quickly and works offline, and a daily backup in Documents\HUROH\backups (the last 14 are kept). When you sign out, the local copy is deleted; the backups stay on your PC and only you control them.
+5. Internet connections
+HUROH only uses the internet for two things: checking GitHub for app updates and, if you use the weather widget, asking Open-Meteo for the forecast, which only receives the coordinates of the city you choose. The battery of Bluetooth devices and the position of the desktop icons, used by the widgets, are read on your PC and never leave it.
+If you used version 0.4, your data was on Supabase. The first time you open 0.5, that data is copied to your PC and the link to the account ends. That Supabase project and the Google sign-in are deleted one week after 0.5 is released.
 
-6. Who we share it with
-No one, except the technical services that are needed and that process the data only on our behalf: Supabase (hosting of accounts and data) and Google (to sign in to your account). Your data is only handed to authorities when the law requires it.
+6. Your data is yours
+Because the data is on your computer, you control it: you can take a copy (Settings → Export data), bring a copy back (Settings → Import data) and delete everything, including the backups, in Settings → Delete all data. You can also uninstall the app or delete the backups folder whenever you want. For any question write to huroh@outlook.pt.
 
 7. Security
-Connections are encrypted (HTTPS) and access to the data is limited to your account. The security of your computer and password also depends on you. If there is a data breach that may affect you, we will tell you and the authorities within the legal deadlines.
+The safety of the data depends on the safety of your computer. Anyone who uses your PC with your Windows session can open HUROH and see your data.
 
-8. How long we keep it
-We keep the data while your account exists. You can delete your account at any time in Settings → Delete account: the account and all data are deleted immediately from our servers and from this device and, if you choose, also the backups on your computer. We do not keep copies. Technical copies held by the hosting service may remain and are deleted automatically within 30 days.
+8. Acceptable use
+Do not use HUROH for illegal activities.
 
-9. Your rights (GDPR and LGPD)
-At any time and free of charge you can: find out what data we have about you, correct it, delete it (Settings → Delete account), take a copy (Settings → Export data), restrict or object to the processing and withdraw your consent. For other requests write to huroh@outlook.pt; we reply within 30 days. You can also complain to your data protection authority (CNPD in Portugal, ANPD in Brazil).
+9. Availability
+HUROH is free and provided "as is", without warranties of any kind. It may have bugs or failures, and features may change or stop existing.
 
-10. Acceptable use
-Do not use HUROH for illegal activities or try to access other people's data.
+10. Your responsibilities
+You are responsible for the accuracy of what you record and for keeping copies of anything important (you can export at any time). If the computer breaks or is formatted without a copy, the data is lost. HUROH is for personal use: it does not replace accounting, tax returns or official records.
 
-11. Availability
-HUROH is free and provided "as is" and "as available", without warranties of any kind. It may have errors, failures or interruptions, and features may change or be removed. We may suspend or end the service, or an account that breaks these terms; whenever possible we will warn you first so you can export your data.
+11. Limitation of liability
+To the maximum extent permitted by law, we are not responsible for data loss, financial loss, decisions made based on the information in the app, calculation errors, reminders that do not arrive or any indirect damage resulting from using or being unable to use HUROH. The amounts and summaries shown are only indicative. Nothing in these terms excludes liability that the law does not allow to be excluded.
 
-12. Your responsibilities
-You are responsible for the accuracy of what you record, for keeping copies of what matters to you (you can export at any time) and for the security of your device and account. HUROH is for personal use: it does not replace accounting, tax returns or official records.
+12. Third-party services
+Updates (GitHub) and the weather forecast (Open-Meteo) are third-party services, with their own terms. We are not responsible for how those services work.
 
-13. Limitation of liability
-To the maximum extent permitted by law, we are not liable for data loss, financial loss, decisions made based on information in the app, calculation errors, reminders that do not arrive, service interruptions or any indirect damage arising from the use of, or inability to use, HUROH. The amounts and summaries shown are for guidance only. Nothing in these terms excludes liability that cannot be excluded by law.
-
-14. Third-party services
-Sign in with Google and data hosting rely on third-party services (Google and Supabase), with their own terms. We are not responsible for how those services work.
-
-15. Changes
+13. Changes
 These terms may be updated. When that happens, we will ask you to accept them again.
 
-16. Governing law
+14. Governing law
 These terms are governed by Portuguese law. If you are a consumer in another country, you keep the rights that the law of that country gives you.
 
-17. Contact
-For any question about these terms or your data: huroh@outlook.pt.
+15. Contact
+For any question about these terms: huroh@outlook.pt.

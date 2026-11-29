@@ -1,10 +1,10 @@
 # HUROH
 
-**Your life. In sync.**
+**Your life. In one place.**
 
 O HUROH junta num só sítio o que costuma andar espalhado por várias apps: o dinheiro, os compromissos e as tarefas do dia a dia. Abres o computador e tens logo à vista quanto gastaste este mês, o que tens marcado para hoje e o que falta fazer.
 
-Foi pensado para ser rápido e bonito, e para não depender da internet: tudo fica guardado primeiro no teu dispositivo e sincroniza com a nuvem quando a rede volta. No Windows vive também num menu lateral discreto no ambiente de trabalho, que aparece quando encostas o rato à esquerda do ecrã.
+Foi pensado para ser rápido e bonito, e para ficar tudo contigo: os dados são guardados só no teu PC, sem contas, sem servidores e sem precisar de internet. No Windows vive também num menu lateral discreto no ambiente de trabalho, que aparece quando encostas o rato à esquerda do ecrã, e em widgets que ficam sempre à vista.
 
 **Site e download:** https://arthrtx.github.io/HUROH/
 
@@ -16,7 +16,7 @@ Foi pensado para ser rápido e bonito, e para não depender da internet: tudo fi
 - Para onde vai o dinheiro, de relance
 
 **Agenda**
-- Calendário mensal com feriados nacionais
+- Calendário semanal e mensal com feriados nacionais
 - Eventos com lembrete
 
 **Tarefas**
@@ -25,26 +25,25 @@ Foi pensado para ser rápido e bonito, e para não depender da internet: tudo fi
 
 **No dia a dia**
 - Dashboard com o resumo de tudo
-- Menu lateral no ambiente de trabalho (Windows)
-- Funciona sem internet e sincroniza entre dispositivos em tempo real
-- Tema claro e escuro, em português, inglês e espanhol
+- Menu lateral e widgets no ambiente de trabalho (Windows)
+- Funciona sem internet, com um backup diário na pasta Documentos
+- Três temas (HUROH Midnight, Pink Sorbet e Draw Pop) e um tema à parte para os widgets
+- Em português, inglês e espanhol
 - Abre com o Windows, se quiseres
 - Atualiza-se sozinho quando sai uma versão nova
 
 ## Melhorias futuras
 
-- **Site de download** renovado, com imagens da app e as novidades de cada versão
 - **Versão para telemóvel** pelo navegador, com atalho no ecrã principal, como se fosse uma app
 - **Outros sistemas** além do Windows
-- **Widgets para a área de trabalho**: saldo, agenda e tarefas sempre à vista, sem abrir a app
-- **Tutorial inicial** para mostrar o essencial na primeira vez que se abre o HUROH
+- **Mais temas**
 - **Melhorias de design** em todos os ecrãs
 
 ## Privacidade
 
-- A conta é criada com o Google: o HUROH não guarda palavras-passe
-- Cada conta só vê os seus próprios dados
-- Podes exportar os teus dados ou apagar a conta a qualquer momento, nas Definições
+- Sem contas nem palavras-passe: na primeira vez crias um perfil com o teu nome e, se quiseres, uma foto
+- Tudo fica no teu PC; o HUROH só usa a internet para procurar atualizações e para a previsão do tempo do widget
+- Podes exportar, importar ou apagar os teus dados a qualquer momento, nas Definições
 - [Política de privacidade](https://arthrtx.github.io/HUROH/privacidade.html) · [Termos de utilização](https://arthrtx.github.io/HUROH/termos.html)
 
 ## Contacto

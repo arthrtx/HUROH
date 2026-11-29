@@ -5,9 +5,9 @@
 ; textos (português, inglês e espanhol)
 ; ======================================================
 !macro customHeader
-    LangString hurohBoasVindas ${LANG_PORTUGUESE} "Este assistente vai instalar o HUROH ${VERSION} no teu computador.$\r$\n$\r$\nFinanças, agenda e tarefas no mesmo sítio, sempre sincronizadas.$\r$\n$\r$\nClica em Seguinte para continuar."
-    LangString hurohBoasVindas ${LANG_ENGLISH} "This wizard will install HUROH ${VERSION} on your computer.$\r$\n$\r$\nFinances, calendar and tasks in one place, always in sync.$\r$\n$\r$\nClick Next to continue."
-    LangString hurohBoasVindas ${LANG_SPANISHINTERNATIONAL} "Este asistente instalará HUROH ${VERSION} en tu ordenador.$\r$\n$\r$\nFinanzas, agenda y tareas en un solo lugar, siempre sincronizadas.$\r$\n$\r$\nHaz clic en Siguiente para continuar."
+    LangString hurohBoasVindas ${LANG_PORTUGUESE} "Este assistente vai instalar o HUROH ${VERSION} no teu computador.$\r$\n$\r$\nFinanças, agenda e tarefas no mesmo sítio, guardadas no teu PC.$\r$\n$\r$\nClica em Seguinte para continuar."
+    LangString hurohBoasVindas ${LANG_ENGLISH} "This wizard will install HUROH ${VERSION} on your computer.$\r$\n$\r$\nFinances, calendar and tasks in one place, stored on your PC.$\r$\n$\r$\nClick Next to continue."
+    LangString hurohBoasVindas ${LANG_SPANISHINTERNATIONAL} "Este asistente instalará HUROH ${VERSION} en tu ordenador.$\r$\n$\r$\nFinanzas, agenda y tareas en un solo lugar, guardadas en tu PC.$\r$\n$\r$\nHaz clic en Siguiente para continuar."
 
     LangString hurohBemVindo ${LANG_PORTUGUESE} "Bem-vindo ao HUROH"
     LangString hurohBemVindo ${LANG_ENGLISH} "Welcome to HUROH"

@@ -1,8 +1,8 @@
 {
     "name": "huroh",
     "version": "0.5.0",
-    "description": "HUROH - Your life. In sync.",
-    "author": "Your life. In sync.",
+    "description": "HUROH - Your life. In one place.",
+    "author": "Your life. In one place.",
     "main": "main.js",
     "private": true,
     "scripts": {

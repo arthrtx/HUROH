@@ -1,7 +1,7 @@
 {
     "name": "HUROH",
     "short_name": "HUROH",
-    "description": "Your life. In sync.",
+    "description": "Your life. In one place.",
     "lang": "pt-PT",
     "start_url": "./index.html",
     "scope": "./",
