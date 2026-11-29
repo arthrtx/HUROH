@@ -1,0 +1,867 @@
+/* temas além do HUROH theme (escuro) e do Pink theme (claro)
+   cada tema novo parte de um deles (a "base" em js/temas.js) e aqui só muda as cores que quiser:
+   body[data-tema="nome"] {
+       --cor-fundo: ...;          fundo da app
+       --cor-cartao: ...;         cartões
+       --cor-destaque: ...;       botões principais e destaques
+       --cor-destaque-fundo: ...; o destaque bem transparente
+       --cor-texto: ...;
+       --cor-texto-suave: ...;
+       --verde: ...;              cor de destaque dos widgets
+   } */
+
+
+/* Draw Pop: parece desenhado à mão. Papel creme, contornos de tinta e sombras curtas;
+   a cor fica para poucos sítios, só em verde e azul (o resto é papel) */
+body[data-tema="draw"] {
+    --tinta: #23261f;
+    --papel: #f2ede1;
+    --folha: #fbf8f0;
+    --d-verde: #d3e6bb;
+    --d-verde-forte: #c2df7e;
+    --d-azul: #cadff0;
+    --d-azul-forte: #8fb9e2;
+    --d-rosa: #f6dde3;
+
+    --cor-fundo: var(--papel);
+    --cor-cartao: var(--folha);
+    --cor-cartao-alto: rgba(35, 38, 31, 0.06);
+    --cor-borda: var(--tinta);
+    --cor-borda-forte: var(--tinta);
+    --cor-texto: var(--tinta);
+    --cor-texto-suave: #5b5f52;
+    --cor-destaque: var(--d-verde-forte);
+    --cor-destaque-fundo: rgba(194, 223, 126, 0.4);
+    --cor-despesa: #c8463f;
+    --cor-campo: var(--folha);
+    --cor-painel: var(--folha);
+    --sombra: 3px 3px 0 var(--tinta);
+    --desfoque: none;
+    --verde: #5e8f2e;
+}
+
+/* papel com pontinhos */
+body[data-tema="draw"] .app,
+body.vidro[data-tema="draw"] .app {
+    background:
+        radial-gradient(rgba(35, 38, 31, 0.1) 1.2px, transparent 1.4px) 0 0 / 22px 22px,
+        var(--papel) !important;
+}
+
+/* o que era vidro passa a papel com contorno e sombra curta */
+body[data-tema="draw"] :is(.vidro, .widget, .cartao, .janela, .pesquisa, .botao-redondo, .perfil-botao, .painel, .app .banner) {
+    border: 2px solid var(--tinta) !important;
+    box-shadow: 3px 3px 0 var(--tinta) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body[data-tema="draw"] :is(.widget, .cartao)::before,
+body[data-tema="draw"] .sg-canto {
+    display: none;
+}
+
+body[data-tema="draw"] :is(.widget, .cartao, .app .banner) {
+    background: var(--folha) !important;
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .widget:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--tinta) !important;
+}
+
+/* só alguns blocos têm cor: o saldo e o que entra a verde, o cartão e o dia a azul */
+body[data-tema="draw"] .widget.widget-saldo,
+body[data-tema="draw"] .widget.resumo-entrou { background: var(--d-verde) !important; }
+body[data-tema="draw"] .widget.resumo-saldo,
+body[data-tema="draw"] .widget.tarefas-hoje,
+body[data-tema="draw"] .cartao.cartao-azul { background: var(--d-azul) !important; }
+
+/* nos blocos o texto é sempre tinta */
+body[data-tema="draw"] :is(.widget, .app .banner, .cartao) :is(h1, h2, h3, h4, p, span, strong, small, div, li, label) {
+    color: var(--tinta);
+}
+
+
+body[data-tema="draw"] .eventos-dia {
+    background: var(--d-azul) !important;
+    border: 2px solid var(--tinta);
+    box-shadow: none !important;
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .eventos-dia :is(strong, b, span) {
+    color: var(--tinta);
+}
+
+/* recentes: a lista fica no papel, com linhas a separar */
+body[data-tema="draw"] .sg-lista {
+    background: none;
+    padding: 0;
+}
+
+body[data-tema="draw"] .sg-lista .lista-item {
+    border-bottom: 1.5px dashed rgba(35, 38, 31, 0.3);
+}
+
+body[data-tema="draw"] .sg-lista .lista-item:last-child {
+    border-bottom: none;
+}
+
+/* menu da esquerda solto no papel: sem caixa, só o item ativo em comprimido verde */
+body[data-tema="draw"] .menu {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body[data-tema="draw"] .menu .menu-rotulo {
+    color: var(--cor-texto-suave);
+}
+
+body[data-tema="draw"] .menu a.ativo {
+    background: var(--d-verde-forte);
+    border: 2px solid var(--tinta);
+    border-radius: 999px;
+    box-shadow: 2px 2px 0 var(--tinta);
+}
+
+body[data-tema="draw"] .menu a.ativo :is(.menu-texto, .icone) {
+    color: var(--tinta);
+}
+
+/* o cartão de crédito fica sozinho (sem a caixa à volta) e desenhado, a azul */
+body[data-tema="draw"] .widget.widget-cartao {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body[data-tema="draw"] .widget.widget-cartao:hover {
+    transform: none;
+}
+
+body[data-tema="draw"] .cartao-credito {
+    color: var(--tinta);
+    background: var(--d-azul);
+    border: 2px solid var(--tinta);
+    box-shadow: 4px 4px 0 var(--tinta);
+}
+
+body[data-tema="draw"] .cartao-credito::after {
+    display: none;
+}
+
+body[data-tema="draw"] .cartao-credito :is(small, strong, span, p) {
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .cc-chip {
+    background:
+        linear-gradient(90deg, transparent 31%, var(--tinta) 31% 34%, transparent 34% 66%, var(--tinta) 66% 69%, transparent 69%),
+        linear-gradient(0deg, transparent 46%, var(--tinta) 46% 54%, transparent 54%),
+        var(--folha);
+    border: 2px solid var(--tinta);
+    box-shadow: none;
+}
+
+body[data-tema="draw"] .cc-contacto {
+    opacity: 1;
+    stroke-width: 2;
+}
+
+/* botões em comprimido com contorno; o principal é verde */
+body[data-tema="draw"] .botao {
+    background: var(--folha);
+    border: 2px solid var(--tinta);
+    color: var(--tinta);
+    box-shadow: 2px 2px 0 var(--tinta);
+}
+
+body[data-tema="draw"] .botao-principal,
+body[data-tema="draw"] .banner .botao-principal {
+    background: var(--d-verde-forte);
+    border: 2px solid var(--tinta);
+    color: var(--tinta);
+    box-shadow: 2px 2px 0 var(--tinta);
+}
+
+body[data-tema="draw"] :is(.botao, .botao-principal):active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--tinta);
+}
+
+body[data-tema="draw"] .campo :is(input, select, textarea) {
+    border: 2px solid var(--tinta);
+    background: var(--folha);
+}
+
+body[data-tema="draw"] .avatar {
+    border: 2px solid var(--tinta);
+}
+
+body[data-tema="draw"] ::selection {
+    background: var(--d-verde-forte);
+    color: var(--tinta);
+}
+
+
+/* menu lateral do ambiente de trabalho (lateral.html) no Draw Pop */
+body[data-tema="draw"] {
+    --texto: var(--tinta);
+    --suave: #5b5f52;
+    --borda: rgba(35, 38, 31, 0.2);
+    --vermelho: #c8463f;
+}
+
+body[data-tema="draw"] .dock .zona,
+body[data-tema="draw"] .dock .painel.zona,
+body[data-tema="draw"] .dock .trilho.zona {
+    background: var(--papel);
+    border: 2px solid var(--tinta);
+    box-shadow: 3px 3px 0 var(--tinta);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body[data-tema="draw"] .dock :is(.trilho-avatar, .perfil-foto) {
+    border: 2px solid var(--tinta);
+}
+
+body[data-tema="draw"] .dock :is(.trilho-item, .painel-item, .perfil, .botao-fechar, .rapido) {
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .dock :is(.trilho-item:hover, .painel-item:hover, .perfil:hover, .botao-fechar, .rapido) {
+    background-color: rgba(35, 38, 31, 0.07);
+}
+
+body[data-tema="draw"] .dock .painel-item.ativo,
+body[data-tema="draw"] .dock .trilho-item.ativo {
+    background: var(--d-verde-forte);
+    border: 2px solid var(--tinta);
+    box-shadow: 2px 2px 0 var(--tinta);
+}
+
+body[data-tema="draw"] .dock .pilula {
+    background: var(--folha);
+    border: 2px solid var(--tinta);
+    box-shadow: 2px 2px 0 var(--tinta);
+}
+
+body[data-tema="draw"] .dock .pilula:hover {
+    border-color: var(--tinta);
+    box-shadow: 3px 3px 0 var(--tinta);
+}
+
+body[data-tema="draw"] .dock .pilula-icone {
+    background-color: var(--d-azul);
+    color: var(--tinta);
+    border: 1.5px solid var(--tinta);
+}
+
+body[data-tema="draw"] .dock .cartao-saldo {
+    background: var(--d-verde);
+    border: 2px solid var(--tinta);
+    box-shadow: 3px 3px 0 var(--tinta);
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .dock .cartao-saldo :is(small, strong, span, .saldo-valor, .pilula-cabeca strong) {
+    color: var(--tinta);
+    text-shadow: none;
+}
+
+body[data-tema="draw"] .dock .cartao-saldo .pilula-icone {
+    background-color: var(--folha);
+}
+
+body[data-tema="draw"] .dock .mini-anel {
+    background: conic-gradient(var(--verde) calc(var(--pct) * 1%), rgba(35, 38, 31, 0.15) 0);
+}
+
+body[data-tema="draw"] .dock .mini-anel::before {
+    background-color: var(--folha);
+}
+
+body[data-tema="draw"] .gota {
+    background: var(--papel);
+    border: 2px solid var(--tinta);
+    box-shadow: none;
+}
+
+/* Draw Pop: o que ainda tinha brilho ou degradê */
+body[data-tema="draw"] .app .banner::before,
+body[data-tema="draw"] .app .banner::after {
+    display: none;
+}
+
+body[data-tema="draw"] .sg-lista .vazio {
+    background: none;
+    border: 1.5px dashed rgba(35, 38, 31, 0.35);
+    border-radius: 12px;
+}
+
+body[data-tema="draw"] .eventos-mais {
+    background: var(--d-verde-forte);
+    border: 2px solid var(--tinta);
+    box-shadow: 2px 2px 0 var(--tinta);
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .widget-semana-gastos .sg-lista {
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+body[data-tema="draw"] .widget-semana-gastos .lista-item {
+    border-color: rgba(35, 38, 31, 0.3);
+}
+
+body[data-tema="draw"] .widget-mes .mes-barra span,
+body[data-tema="draw"] .widget-saldo .saldo-linha span {
+    background: var(--verde);
+}
+
+body[data-tema="draw"] .sg-meta small,
+body[data-tema="draw"] .widget-mes :is(.icone, svg) {
+    color: var(--cor-texto-suave);
+}
+
+
+/* Draw Pop: calendário da Agenda em papel, com o dia de hoje num círculo verde */
+body[data-tema="draw"] .agenda-corrida > .agenda-bloco.cal-cartao {
+    --cal-hoje: var(--d-verde-forte);
+    --cal-botao: var(--folha);
+    --cal-botao-texto: var(--tinta);
+    color: var(--tinta);
+    background: var(--folha) !important;
+    border: 2px solid var(--tinta) !important;
+    box-shadow: 3px 3px 0 var(--tinta) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body[data-tema="draw"] .cal-cartao :is(.cal-titulo strong, .cal-titulo small, .cal-curva-dia small, #cal-dia-texto) {
+    color: var(--tinta);
+    text-shadow: none;
+}
+
+body[data-tema="draw"] .cal-cartao .cal-titulo small {
+    color: var(--cor-texto-suave);
+}
+
+body[data-tema="draw"] .cal-vistas {
+    background: var(--papel);
+    border: 2px solid var(--tinta);
+    box-shadow: none;
+}
+
+body[data-tema="draw"] .cal-vista {
+    color: var(--cor-texto-suave);
+}
+
+body[data-tema="draw"] .cal-vista.ativo {
+    background: var(--d-azul);
+    color: var(--tinta);
+    border: 1.5px solid var(--tinta);
+    box-shadow: none;
+}
+
+body[data-tema="draw"] .cal-cartao .cal-botao {
+    color: var(--tinta);
+    background: var(--folha);
+    border: 2px solid var(--tinta);
+}
+
+body[data-tema="draw"] .cal-cartao .cal-botao:hover,
+body[data-tema="draw"] .cal-cartao .cal-dia:hover > span:first-child {
+    background-color: var(--d-azul);
+}
+
+body[data-tema="draw"] .cal-cartao .cal-semana,
+body[data-tema="draw"] .cal-cartao .cal-dia {
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .cal-cartao .cal-dia.fora {
+    color: rgba(35, 38, 31, 0.35);
+}
+
+body[data-tema="draw"] .cal-cartao .cal-dia.hoje > span:first-child,
+body[data-tema="draw"] .cal-dia.hoje > span:first-child {
+    background: var(--d-verde-forte);
+    color: var(--tinta);
+    box-shadow: inset 0 0 0 2px var(--tinta);
+}
+
+body[data-tema="draw"] .cal-cartao .cal-dia.escolhido:not(.hoje) > span:first-child {
+    box-shadow: inset 0 0 0 2px var(--tinta);
+}
+
+body[data-tema="draw"] .cal-cartao .cal-dia.feriado > span:first-child {
+    color: var(--verde);
+}
+
+body[data-tema="draw"] .cal-cartao .cal-dia.feriado > span:first-child::after {
+    background-color: var(--verde);
+}
+
+body[data-tema="draw"] .cal-cartao .ponto-cheio {
+    background-color: var(--tinta);
+}
+
+body[data-tema="draw"] .cal-cartao .ponto-vazio {
+    border-color: var(--tinta);
+}
+
+body[data-tema="draw"] .cal-novo {
+    background: var(--d-verde-forte);
+    color: var(--tinta);
+    border: 2px solid var(--tinta);
+    box-shadow: 2px 2px 0 var(--tinta);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* Draw Pop: os outros blocos da Agenda também em papel */
+body[data-tema="draw"] .agenda-bloco {
+    background: var(--folha) !important;
+    border: 2px solid var(--tinta) !important;
+    box-shadow: 3px 3px 0 var(--tinta) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    color: var(--tinta);
+}
+
+/* no Draw Pop o cartão chama-se Draw (em vez de Black ou Silver) */
+body[data-tema="draw"] .cc-tipo :is(.cc-escuro, .cc-claro) {
+    display: none;
+}
+
+body[data-tema="draw"] .cc-tipo::after {
+    content: 'Draw';
+}
+
+/* Draw Pop: o texto dos recentes e do mês vinha a branco do tema claro */
+body[data-tema="draw"] .widget-semana-gastos .lista-titulo,
+body[data-tema="draw"] .widget-mes .mes-topo strong,
+body[data-tema="draw"] .widget-mes .mes-linha strong,
+body[data-tema="draw"] .widget-mes .mes-dupla strong {
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .widget-semana-gastos .lista-sub {
+    color: var(--cor-texto-suave);
+}
+
+body[data-tema="draw"] .widget-semana-gastos .icone-item,
+body[data-tema="draw"] .widget-mes .mes-icone {
+    background-color: var(--d-azul);
+    border: 1.5px solid var(--tinta);
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .widget-mes .mes-topo,
+body[data-tema="draw"] .widget-semana-gastos .sg-meta {
+    border-color: rgba(35, 38, 31, 0.25);
+}
+
+body[data-tema="draw"] .widget-semana-gastos .sg-meta small,
+body[data-tema="draw"] .widget-mes small,
+body[data-tema="draw"] #w-mes-pct {
+    color: var(--cor-texto-suave) !important;
+}
+
+/* Draw Pop: o que sai e o que está atrasado num rosa bem claro */
+body[data-tema="draw"] .widget.resumo-saiu,
+body[data-tema="draw"] .widget.tarefas-atraso {
+    background: var(--d-rosa) !important;
+}
+
+body[data-tema="draw"] .tema-widgets-opcoes {
+    background: var(--papel);
+    border: 2px solid var(--tinta);
+}
+
+body[data-tema="draw"] .tema-widgets-opcao[aria-checked="true"] {
+    border: 1.5px solid var(--tinta);
+    color: var(--tinta);
+}
+
+
+/* ======================================================
+   widgets do ambiente de trabalho no Draw Pop
+   (só quando o tema dos widgets é o Draw Pop; escolhe-se na página Widgets)
+   ====================================================== */
+
+/* base dos widgets da conta: papel, contorno de tinta e sem grão */
+body[data-tema="draw"] .conta {
+    --fundo: var(--folha);
+    --painel: #ffffff;
+    --texto: var(--tinta);
+    --suave: rgba(35, 38, 31, 0.6);
+    --linha: rgba(35, 38, 31, 0.18);
+    --verde: #5e8f2e;
+    border: 2px solid var(--tinta);
+    box-shadow: 3px 3px 0 var(--tinta);
+}
+
+body[data-tema="draw"] .conta::after {
+    display: none;
+}
+
+/* saldo: a placa de metal passa a uma placa verde desenhada */
+body[data-tema="draw"] .cartao-banco {
+    --m1: var(--d-verde); --m2: var(--d-verde); --m3: var(--d-verde); --m4: var(--d-verde); --m5: var(--d-verde);
+    --m6: var(--d-verde); --m7: var(--d-verde); --m8: var(--d-verde); --m9: var(--d-verde);
+    --beira: var(--d-azul);
+    background-color: var(--folha);
+    border-radius: 40px;
+}
+
+body[data-tema="draw"] .cartao-banco::before {
+    border: 2px solid var(--tinta);
+    border-top: none;
+}
+
+body[data-tema="draw"] .cartao-banco > .banco-miolo {
+    background-color: var(--folha);
+    border: 2px solid var(--tinta);
+}
+
+body[data-tema="draw"] .conta .escovado,
+body[data-tema="draw"] .conta .banco-placa g rect {
+    display: none;
+}
+
+body[data-tema="draw"] .conta .banco-placa > path {
+    stroke: var(--tinta);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+}
+
+body[data-tema="draw"] .conta.cartao-banco :is(.banco-marca, .banco-valor strong, .banco-valor small, .banco-texto strong) {
+    color: var(--tinta);
+    text-shadow: none;
+}
+
+body[data-tema="draw"] .conta .banco-texto span {
+    color: rgba(35, 38, 31, 0.65);
+}
+
+body[data-tema="draw"] .conta .banco-chave {
+    background: var(--d-verde-forte);
+    border: 1.5px solid var(--tinta);
+    box-shadow: none;
+}
+
+body[data-tema="draw"] .conta .banco-chave[aria-checked="false"] {
+    background: var(--papel);
+}
+
+body[data-tema="draw"] .conta .banco-chave::after {
+    background: var(--folha);
+    border: 1.5px solid var(--tinta);
+    box-shadow: none;
+}
+
+/* perfil: o banner sem imagem é azul com pontinhos, como o papel */
+body[data-tema="draw"] .perfil-banner {
+    --anel: var(--papel);
+    border: none;
+    box-shadow: none;
+}
+
+body[data-tema="draw"] .perfil-banner .banner {
+    border: 2px solid var(--tinta);
+    box-shadow: 3px 3px 0 var(--tinta);
+}
+
+body[data-tema="draw"] .perfil-banner .banner.sem-imagem {
+    background:
+        radial-gradient(rgba(35, 38, 31, 0.14) 1.2px, transparent 1.4px) 0 0 / 16px 16px,
+        var(--d-azul);
+}
+
+body[data-tema="draw"] .conta .perfil-foto {
+    border: 2px solid var(--tinta);
+    box-shadow: 0 0 0 4px var(--papel);
+}
+
+body[data-tema="draw"] .conta .perfil-nome {
+    background: var(--folha);
+    border: 2px solid var(--tinta);
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .conta .perfil-nome :is(strong, small) {
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .conta .botao-tema {
+    background: var(--d-verde-forte);
+    border: 2px solid var(--tinta);
+    color: var(--tinta);
+}
+
+/* agenda: a pasta em papel com a guia verde, sem brilho */
+body[data-tema="draw"] .agenda {
+    border: none;
+    box-shadow: none;
+}
+
+body[data-tema="draw"] .conta .pasta-corpo {
+    fill: var(--folha);
+    stroke: var(--tinta);
+    stroke-width: 2;
+}
+
+body[data-tema="draw"] .conta .pasta-guia {
+    fill: var(--d-verde-forte);
+    stroke: var(--tinta);
+    stroke-width: 2;
+    filter: none;
+}
+
+body[data-tema="draw"] .conta .marca-h {
+    color: var(--tinta);
+    background-color: var(--d-verde-forte);
+    border: 1.5px solid var(--tinta);
+}
+
+body[data-tema="draw"] .conta .agenda-topo h1,
+body[data-tema="draw"] .conta .aba {
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .conta .painel-elevado {
+    background: #ffffff;
+    border: 2px solid var(--tinta);
+    box-shadow: 3px 3px 0 var(--tinta);
+}
+
+body[data-tema="draw"] .conta .dia-grande {
+    color: var(--tinta);
+    background: var(--d-azul);
+    border: 2px solid var(--tinta);
+}
+
+body[data-tema="draw"] .conta .dia.escolhido {
+    background: var(--d-azul);
+    box-shadow: inset 0 0 0 1.5px var(--tinta);
+}
+
+body[data-tema="draw"] .conta .controlos .botao-hoje {
+    color: var(--tinta);
+    background: var(--d-verde-forte);
+    border: 2px solid var(--tinta);
+}
+
+/* movimentos: a carteira em azul com costura a tinta e os cartões em tons claros */
+body[data-tema="draw"] .carteira {
+    --pele: var(--d-azul);
+    --costura: rgba(35, 38, 31, 0.45);
+    --brilho-app: transparent;
+    background: var(--folha);
+}
+
+body[data-tema="draw"] .conta .bolso {
+    background: var(--d-azul);
+    border: 2px solid var(--tinta);
+    box-shadow: 0 -3px 0 var(--tinta);
+}
+
+body[data-tema="draw"] .conta .bolso :is(small, strong, strong span, .bolso-detalhe) {
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .conta .cartao-cat {
+    color: var(--tinta);
+    background: hsl(var(--tom) 45% 84%);
+    border: 2px solid var(--tinta);
+    box-shadow: none;
+}
+
+body[data-tema="draw"] .conta .cartao-cat :is(b, span) {
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .conta .pontos i {
+    background: rgba(35, 38, 31, 0.3);
+}
+
+body[data-tema="draw"] .conta .pontos i.ativo {
+    background: var(--tinta);
+}
+
+/* relógio e bateria: a pasta em papel com a guia verde */
+body[data-tema="draw"] .retro {
+    --verde: #5e8f2e;
+    --retro-fundo: var(--folha);
+    --retro-painel: #ffffff;
+    --retro-texto: var(--tinta);
+    --retro-suave: rgba(35, 38, 31, 0.6);
+    --retro-linha: var(--tinta);
+    --retro-tinta: var(--tinta);
+    --retro-nome: var(--tinta);
+    overflow: visible;
+    background: linear-gradient(transparent 35px, var(--retro-fundo) 35px);
+    /* a sombra segue a forma da pasta (com box-shadow ficava um retângulo) */
+    filter: drop-shadow(3px 3px 0 var(--tinta));
+}
+
+/* o contorno do corpo só começa onde a pasta acaba (assim não sai nada pelos cantos redondos) */
+body[data-tema="draw"] .retro::after {
+    content: '';
+    position: absolute;
+    inset: 35px 0 0 0;
+    border: 2px solid var(--tinta);
+    border-top: none;
+    border-radius: 0 0 18px 18px;
+    pointer-events: none;
+}
+
+/* a pasta 1px para dentro de cada lado, para o traço bater certo com o contorno do corpo,
+   e cortada 6px em baixo, para não aparecer a linha onde a pasta fecha */
+body[data-tema="draw"] .retro-pasta {
+    left: 1px;
+    width: calc(100% - 2px);
+    overflow: visible;
+    clip-path: inset(-4px -4px 6px -4px);
+}
+
+body[data-tema="draw"] .retro-aba,
+body[data-tema="draw"] .retro-guia {
+    vector-effect: non-scaling-stroke;
+}
+
+body[data-tema="draw"] .retro-aba {
+    stroke: var(--tinta);
+    stroke-width: 2;
+}
+
+body[data-tema="draw"] .retro-guia {
+    fill: var(--d-verde-forte);
+    stroke: var(--tinta);
+    stroke-width: 2;
+    filter: none;
+}
+
+body[data-tema="draw"] .retro-corpo {
+    background: #ffffff;
+    border: 2px solid var(--tinta);
+}
+
+body[data-tema="draw"] .retro-corpo::before {
+    display: none;
+}
+
+body[data-tema="draw"] .retro-botao {
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .widget-relogio .relogio-hora,
+body[data-tema="draw"] .widget-bateria .anel .icone,
+body[data-tema="draw"] .widget-bateria .anel b {
+    color: var(--tinta);
+}
+
+body[data-tema="draw"] .relogio-data {
+    color: rgba(35, 38, 31, 0.65);
+}
+
+body[data-tema="draw"] .widget-bateria .anel {
+    --trilho: rgba(35, 38, 31, 0.12);
+}
+
+body[data-tema="draw"] .widget-bateria .anel .raio {
+    background-color: var(--d-verde-forte);
+    fill: var(--tinta);
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* temperatura: num cartão de papel, para se ler em qualquer fundo */
+body[data-tema="draw"] .widget-tempo {
+    padding: 12px 14px;
+    color: var(--tinta);
+    text-shadow: none;
+    background: var(--folha);
+    border: 2px solid var(--tinta);
+    border-radius: 22px;
+    box-shadow: 3px 3px 0 var(--tinta);
+}
+
+body[data-tema="draw"] .widget-tempo .icone {
+    filter: none;
+}
+
+/* saldo: só um contorno (o da placa de dentro), sem a moldura e a beira de fora */
+body[data-tema="draw"] .conta.cartao-banco {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 4px 6px 8px 4px;
+}
+
+body[data-tema="draw"] .cartao-banco::before {
+    display: none;
+}
+
+body[data-tema="draw"] .cartao-banco > .banco-miolo {
+    height: 100%;
+    box-shadow: 3px 3px 0 var(--tinta);
+}
+
+body[data-tema="draw"] .widget-tempo :is(p, span, small, strong, b, .seta) {
+    color: var(--tinta);
+    text-shadow: none;
+}
+
+body[data-tema="draw"] .conta .cartao-cat :is(b, span) {
+    text-shadow: none;
+}
+
+body[data-tema="draw"] .widget-tempo .seta {
+    color: var(--tinta);
+    fill: var(--tinta);
+    filter: none;
+}
+
+/* Definições: a foto e os botões com espaço, sem caixa à volta */
+body[data-tema="draw"] #definicoes .perfil-foto {
+    border: none;
+    box-shadow: none;
+    gap: 18px;
+}
+
+body[data-tema="draw"] #definicoes .perfil-foto-texto .def-botoes {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* menu lateral: o logo do trilho sozinho, sem caixa */
+body[data-tema="draw"] .dock .trilho-logo {
+    border: none;
+    background: none;
+    box-shadow: none;
+}
+
+/* a janela no Draw Pop: fundo de papel à volta */
+body.vidro[data-tema="draw"]::before {
+    border-color: rgba(35, 38, 31, 0.18);
+    background-color: rgba(242, 237, 225, 0.94);
+}
+
+
+/* o saldo do menu: como o "Pro plan" das referências, vidro com a luz acesa por baixo */
+
+
+/* menu da esquerda sem caixa: só os itens, e o ativo é um comprimido preto aceso a violeta por baixo */
+
+
+/* (a lista dentro do :is tem de ser igual à das regras de cima, para ter o mesmo peso e ganhar por vir depois) */

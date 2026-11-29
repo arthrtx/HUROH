@@ -20,7 +20,8 @@ import { iniciarTopo } from './topo.js';
 import { iniciarVersao } from './versao.js';
 import { iniciarTutorial } from './tutorial.js';
 import { iniciarWidgets } from './widgets.js';
-import { simboloMoeda } from './utils.js';
+import { escapar, simboloMoeda } from './utils.js';
+import { TEMAS, guardarTema, lerTema, seguirTema } from './temas.js';
 
 
 // abertura: o nome HUROH aparece e cresce até virar a janela (quando a app abre, não ao voltar de minimizada)
@@ -338,37 +339,50 @@ document.addEventListener('keydown', evento => {
 mostrarPagina(location.hash.slice(1));
 
 
-// tema
+// tema: a janela mostra todos os temas da lista (js/temas.js)
 // ======================================================
-function aplicarTema(tema) {
-    document.body.classList.toggle('tema-claro', tema === 'claro');
+const janelaTema = document.getElementById('janela-tema');
+const listaTemas = janelaTema.querySelector('.temas');
+
+function desenharTemas() {
+    listaTemas.innerHTML = TEMAS.map(tema => `
+        <button type="button" class="tema-opcao" data-tema="${tema.id}" aria-pressed="false"
+            style="--amostra-fundo: ${tema.amostra.fundo}; --amostra-brilho: ${tema.amostra.brilho}; --amostra-destaque: ${tema.amostra.destaque}">
+            <span class="tema-amostra tema-base-${tema.base}" aria-hidden="true"><i></i><i></i><i></i></span>
+            <strong data-sem-traducao>${escapar(tema.nome)}</strong>
+            <small>${t(tema.base === 'claro' ? 'Claro' : 'Escuro')}</small>
+        </button>`).join('');
+
+    listaTemas.querySelectorAll('[data-tema]').forEach(opcao => {
+        opcao.addEventListener('click', () => {
+            guardarTema(opcao.dataset.tema);
+            marcarTema();
+        });
+    });
 }
 
-function lerTema() {
-    try {
-        return localStorage.getItem('tema') || 'escuro';
-    } catch {
-        return 'escuro';
-    }
+function marcarTema() {
+    const atual = lerTema();
+    listaTemas.querySelectorAll('[data-tema]').forEach(opcao => {
+        opcao.setAttribute('aria-pressed', String(opcao.dataset.tema === atual));
+    });
 }
 
-function mudarTema() {
-    const novoTema = document.body.classList.contains('tema-claro') ? 'escuro' : 'claro';
-    aplicarTema(novoTema);
-
-    try {
-        localStorage.setItem('tema', novoTema);
-    } catch {}
+function abrirTemas() {
+    marcarTema();
+    janelaTema.showModal();
 }
 
-document.getElementById('botao-tema').addEventListener('click', mudarTema);
-document.getElementById('botao-tema-definicoes').addEventListener('click', mudarTema);
-
-aplicarTema(lerTema());
-// o tema também pode mudar fora da janela (no botão do widget do perfil)
-window.addEventListener('storage', evento => {
-    if (evento.key === 'tema') aplicarTema(lerTema());
+desenharTemas();
+janelaTema.querySelector('[data-fechar-tema]').addEventListener('click', () => janelaTema.close());
+janelaTema.addEventListener('click', evento => {
+    if (evento.target === janelaTema) janelaTema.close();
 });
+document.getElementById('botao-tema').addEventListener('click', abrirTemas);
+document.getElementById('botao-tema-definicoes').addEventListener('click', abrirTemas);
+
+// o tema também pode mudar fora da janela (no botão do widget do perfil)
+seguirTema(marcarTema);
 
 
 // efeitos

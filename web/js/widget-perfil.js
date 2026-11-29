@@ -1,4 +1,5 @@
 import { iniciarWidget } from './widget-base.js';
+import { temaSeguinteWidgets } from './temas.js';
 import { avatarIniciais, esperarMigracao, lerPerfil, nomeDeUtilizador } from './conta.js';
 
 iniciarWidget('perfil');
@@ -33,13 +34,7 @@ function mostrarBanner() {
 
 // o botão pequenino muda o tema da app toda (as outras janelas ouvem a mudança)
 // ======================================================
-document.getElementById('mudar-tema').addEventListener('click', () => {
-    const claro = document.body.classList.contains('tema-claro');
-    try {
-        localStorage.setItem('tema', claro ? 'escuro' : 'claro');
-    } catch {}
-    document.body.classList.toggle('tema-claro', !claro);
-});
+document.getElementById('mudar-tema').addEventListener('click', temaSeguinteWidgets);
 
 
 // início

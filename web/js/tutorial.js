@@ -32,7 +32,7 @@ const PASSOS = [
         pagina: 'dashboard',
         alvo: '#botao-tema',
         titulo: 'Tema',
-        texto: 'Claro ou escuro: aqui escolhes o aspeto da app.',
+        texto: 'Aqui escolhes o tema da app: HUROH Midnight, Pink Sorbet, Draw Pop e os que vierem.',
     },
     {
         pagina: 'dashboard',

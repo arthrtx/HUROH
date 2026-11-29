@@ -1,3 +1,4 @@
+import { seguirTemaWidgets } from './temas.js';
 const huroh = window.huroh || {};
 
 
@@ -7,17 +8,7 @@ export function iniciarWidget(nome) {
     const corpo = document.body;
     const cartao = document.querySelector('[data-widget]');
 
-    const aplicarTema = () => {
-        let tema = 'escuro';
-        try {
-            tema = localStorage.getItem('tema') || 'escuro';
-        } catch {}
-        corpo.classList.toggle('tema-claro', tema === 'claro');
-    };
-    aplicarTema();
-    window.addEventListener('storage', evento => {
-        if (evento.key === 'tema') aplicarTema();
-    });
+    seguirTemaWidgets();
 
     // o Electron é que move a janela atrás do rato
     let inicio = null;

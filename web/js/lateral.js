@@ -1,6 +1,7 @@
 import { local } from './idioma.js';
 import { avatarIniciais, esperarMigracao, lerPerfil } from './conta.js';
 import * as bd from './bd.js';
+import { seguirTema } from './temas.js';
 import { dataISO, euros, hora, intervaloDoMes } from './utils.js';
 
 const huroh = window.huroh || {};
@@ -175,18 +176,7 @@ marcarPagina('dashboard');
 
 // tema
 // ======================================================
-function aplicarTema() {
-    let tema = 'escuro';
-    try {
-        tema = localStorage.getItem('tema') || 'escuro';
-    } catch {}
-    corpo.classList.toggle('tema-claro', tema === 'claro');
-}
-
-aplicarTema();
-window.addEventListener('storage', evento => {
-    if (evento.key === 'tema') aplicarTema();
-});
+seguirTema();
 
 
 // relógio

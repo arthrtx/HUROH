@@ -1,5 +1,6 @@
 import { idioma, t } from './idioma.js';
 import { aviso, escapar } from './utils.js';
+import { TEMAS, escolhaWidgets, guardarTemaWidgets } from './temas.js';
 
 const huroh = window.huroh;
 
@@ -165,9 +166,40 @@ function ligarChaves() {
 }
 
 
+// tema dos widgets (as amostras da galeria mudam sozinhas, são as próprias páginas dos widgets)
+// ======================================================
+function ligarTemaWidgets() {
+    const caixa = document.querySelector('.tema-widgets-opcoes');
+    const opcoes = [{ id: 'app', nome: t('Igual à app') }, ...TEMAS];
+
+    caixa.innerHTML = opcoes.map(opcao => `
+        <button type="button" class="tema-widgets-opcao" role="radio" aria-checked="false" data-tema-widgets="${opcao.id}">${escapar(opcao.nome)}</button>
+    `).join('');
+
+    const marcar = () => {
+        const atual = escolhaWidgets();
+        caixa.querySelectorAll('[data-tema-widgets]').forEach(botao => {
+            botao.setAttribute('aria-checked', String(botao.dataset.temaWidgets === atual));
+        });
+    };
+
+    caixa.querySelectorAll('[data-tema-widgets]').forEach(botao => {
+        botao.addEventListener('click', () => {
+            guardarTemaWidgets(botao.dataset.temaWidgets);
+            marcar();
+        });
+    });
+    window.addEventListener('storage', evento => {
+        if (evento.key === 'tema-widgets') marcar();
+    });
+    marcar();
+}
+
+
 // início
 // ======================================================
 export function iniciarWidgets() {
+    ligarTemaWidgets();
     ligarChaves();
     ligarCidade();
     ligarBanner();

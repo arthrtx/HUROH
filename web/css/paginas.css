@@ -2344,3 +2344,167 @@ body.tema-claro .widget-amostra.fundo-pc {
 #definicoes .perfil-foto-texto .def-botoes {
     margin-top: 0;
 }
+
+/* escolher tema */
+.temas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.tema-opcao {
+    display: grid;
+    gap: 4px;
+    justify-items: start;
+    padding: 10px 10px 12px;
+    border: 2px solid var(--cor-borda);
+    border-radius: 16px;
+    background: none;
+    color: var(--cor-texto);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.tema-opcao:hover {
+    border-color: var(--cor-borda-forte);
+}
+
+.tema-opcao:active {
+    transform: scale(0.98);
+}
+
+.tema-opcao[aria-pressed="true"] {
+    border-color: var(--amostra-destaque);
+}
+
+.tema-opcao strong {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tema-opcao small {
+    color: var(--cor-texto-suave);
+    font-size: 12px;
+}
+
+/* uma mini app em cada amostra: o fundo, um cartão e a cor de destaque */
+.tema-amostra {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tema-amostra i {
+    position: absolute;
+    display: block;
+    border-radius: 6px;
+}
+
+.tema-amostra i:nth-child(1) {
+    left: 8%;
+    top: 12%;
+    width: 22%;
+    height: 76%;
+}
+
+.tema-amostra i:nth-child(2) {
+    left: 36%;
+    top: 12%;
+    width: 56%;
+    height: 40%;
+}
+
+.tema-amostra i:nth-child(3) {
+    left: 36%;
+    top: 62%;
+    width: 26%;
+    height: 14%;
+    border-radius: 99px;
+}
+
+.tema-amostra {
+    background: radial-gradient(circle at 80% 20%, var(--amostra-brilho), transparent 60%), var(--amostra-fundo);
+}
+
+.tema-amostra i:nth-child(1),
+.tema-amostra i:nth-child(2) {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.tema-base-claro i:nth-child(1),
+.tema-base-claro i:nth-child(2) {
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.tema-amostra i:nth-child(3) {
+    background: var(--amostra-destaque);
+}
+
+/* com mais temas a janela alarga e eles vão para a linha seguinte */
+.janela.janela-tema {
+    width: min(620px, calc(100% - 32px));
+}
+
+.temas {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+
+/* tema dos widgets: à parte do tema da app */
+.tema-widgets {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 18px;
+    margin-bottom: 22px;
+    padding: 14px 18px;
+}
+
+.tema-widgets h2 {
+    margin: 0 0 2px;
+    font-size: 15px;
+}
+
+.tema-widgets .texto-suave {
+    margin: 0;
+    font-size: 13px;
+}
+
+.tema-widgets-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--cor-cartao-alto);
+}
+
+.tema-widgets-opcao {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 10px;
+    background: none;
+    color: var(--cor-texto-suave);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.tema-widgets-opcao:hover {
+    color: var(--cor-texto);
+}
+
+.tema-widgets-opcao[aria-checked="true"] {
+    background: var(--cor-destaque);
+    color: #0b0b0d;
+    font-weight: 600;
+}

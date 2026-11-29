@@ -3,6 +3,7 @@ import './janela.js';
 import { mostrarTermos, guardarAceitacao } from './termos.js';
 import { avatarIniciais, guardarPerfil, temPerfil } from './conta.js';
 import { reduzirImagem } from './utils.js';
+import { seguirTema } from './temas.js';
 
 // primeira vez no HUROH: só o nome e, se quiser, uma foto. Fica tudo neste PC
 const mensagem = document.getElementById('mensagem');
@@ -19,11 +20,7 @@ if (window.huroh?.desktop) {
     document.body.classList.toggle('vidro', Boolean(window.huroh.vidro));
 }
 
-try {
-    if (localStorage.getItem('tema') === 'claro') {
-        document.body.classList.add('tema-claro');
-    }
-} catch {}
+seguirTema();
 
 
 // mensagens
